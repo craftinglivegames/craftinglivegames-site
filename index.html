@@ -152,6 +152,45 @@
             box-shadow: 0 8px 24px rgba(0,0,0,0.3);
         }
 
+        button.btn {
+            width: 100%;
+            text-align: left;
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        .club-panel {
+            display: none;
+            background: var(--surface);
+            border: 1px solid rgba(74, 158, 255, 0.25);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin: -4px 0 4px;
+            color: var(--text-dim);
+            font-size: 0.93rem;
+        }
+
+        .club-panel.open {
+            display: block;
+        }
+
+        .club-panel p {
+            margin-bottom: 12px;
+        }
+
+        .club-panel p:last-child {
+            margin-bottom: 0;
+        }
+
+        .club-panel a {
+            color: var(--accent2);
+            text-decoration: none;
+        }
+
+        .club-panel a:hover {
+            text-decoration: underline;
+        }
+
         .btn-icon {
             width: 40px;
             height: 40px;
@@ -257,6 +296,16 @@
                 <span>Поддержать нас на DonationAlerts</span>
                 <span class="btn-arrow">→</span>
             </a>
+            <button class="btn" type="button" id="club-toggle" aria-expanded="false" aria-controls="club-panel">
+                <span class="btn-icon">🍞</span>
+                <span>О Клубе CLG</span>
+                <span class="btn-arrow" id="club-arrow">→</span>
+            </button>
+            <div class="club-panel" id="club-panel">
+                <p>Если вы хотите поддерживать проект CLG на регулярной основе, помимо пожертвований на DA вы можете вносить ежемесячные пожертвования, вступив в клуб CLG на Boosty. В качестве благодарности мы будем периодически проводить розыгрыши и предоставлять дополнительный контент в продуктах нашего проекта.</p>
+                <p>Члены клуба после подтверждения членства в клубе CLG в плеере получают весь платный контент в приложении абсолютно бесплатно: он разблокируется, пока активно членство — неважно, разовая это покупка или подписка.</p>
+                <p><a href="https://boosty.to/craftinglivegames" target="_blank" rel="noopener">Клуб CLG на Boosty →</a></p>
+            </div>
         </nav>
 
         <footer>
@@ -268,6 +317,30 @@
 
     <script>
         document.getElementById('year').textContent = new Date().getFullYear();
+
+        (function () {
+            const toggle = document.getElementById('club-toggle');
+            const panel = document.getElementById('club-panel');
+            const arrow = document.getElementById('club-arrow');
+            if (!toggle || !panel) return;
+
+            function setOpen(open) {
+                panel.classList.toggle('open', open);
+                toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+                if (arrow) arrow.style.transform = open ? 'rotate(90deg)' : '';
+                if (open) {
+                    history.replaceState(null, '', '#club');
+                } else if (location.hash === '#club') {
+                    history.replaceState(null, '', location.pathname + location.search);
+                }
+            }
+
+            toggle.addEventListener('click', function () {
+                setOpen(!panel.classList.contains('open'));
+            });
+
+            if (location.hash === '#club') setOpen(true);
+        })();
     </script>
 </body>
 </html>
