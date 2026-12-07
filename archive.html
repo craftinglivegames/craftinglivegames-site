@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Архив закрытых проектов — CraftingLiveGames</title>
+<meta name="description" content="Архив закрытых проектов студии CraftingLiveGames: игры, утилиты, лаунчеры и обои, снятые с публикации. Иконки, описания, скриншоты и установочные файлы.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Архив закрытых проектов — CraftingLiveGames">
+<meta property="og:description" content="38 приложений и игр студии, снятых с публикации: описания, скриншоты и оригинальные APK.">
+<meta property="og:image" content="archive/icons/official.clg.publisher.png">
+<meta name="theme-color" content="#0b0f19">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%234a9eff%22/><text x=%2250%22 y=%2268%22 font-size=%2244%22 font-family=%22Segoe UI%22 font-weight=%22700%22 fill=%22white%22 text-anchor=%22middle%22>CLG</text></svg>">
+<style>
+    :root {
+        --bg: #0b0f19;
+        --surface: #141a2a;
+        --surface-hover: #1c2438;
+        --accent: #4a9eff;
+        --accent2: #00e5c0;
+        --text: #e8eaf6;
+        --text-dim: #9aa0b5;
+        --radius: 16px;
+        --line: rgba(255,255,255,0.07);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+        font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        min-height: 100vh;
+        padding: 24px 16px 56px;
+    }
+
+    body::before {
+        content: '';
+        position: fixed;
+        inset: -20% -10% auto -10%;
+        height: 520px;
+        background:
+            radial-gradient(closest-side, rgba(74,158,255,0.16), transparent 70%) 18% 0/58% 100% no-repeat,
+            radial-gradient(closest-side, rgba(0,229,192,0.12), transparent 70%) 82% 6%/52% 100% no-repeat;
+        pointer-events: none;
+        z-index: -1;
+    }
+
+    .container { max-width: 1120px; width: 100%; margin: 0 auto; }
+
+    a { color: inherit; }
+
+    /* ---------- шапка ---------- */
+    .back {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+        color: var(--text-dim);
+        font-size: 0.88rem;
+        padding: 8px 14px 8px 10px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: rgba(255,255,255,0.02);
+        transition: all .2s ease;
+    }
+    .back:hover { color: var(--text); border-color: rgba(74,158,255,0.45); transform: translateX(-2px); }
+
+    header.hero { text-align: center; padding: 40px 0 8px; }
+
+    .logo {
+        width: 64px; height: 64px; border-radius: 20px;
+        background: linear-gradient(135deg, var(--accent), var(--accent2));
+        display: inline-flex; align-items: center; justify-content: center;
+        font-weight: 800; font-size: 23px; letter-spacing: -1px; color: #fff;
+        margin-bottom: 18px;
+        box-shadow: 0 10px 34px rgba(74,158,255,0.35);
+    }
+
+    h1 {
+        font-size: clamp(1.7rem, 4.4vw, 2.5rem);
+        font-weight: 800;
+        letter-spacing: -1px;
+        line-height: 1.15;
+        background: linear-gradient(120deg, #ffffff 12%, var(--accent) 58%, var(--accent2) 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+
+    .hero p {
+        color: var(--text-dim);
+        max-width: 640px;
+        margin: 14px auto 0;
+        font-size: 1rem;
+    }
+
+    .stats {
+        display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+        margin: 22px 0 0;
+    }
+    .stats span {
+        font-size: 0.8rem; color: var(--text-dim);
+        border: 1px solid var(--line); border-radius: 999px;
+        padding: 6px 14px; background: rgba(255,255,255,0.02);
+    }
+    .stats b { color: var(--text); font-weight: 600; }
+
+    /* ---------- предупреждение ---------- */
+    .notice {
+        display: flex; gap: 14px; align-items: flex-start;
+        margin: 30px 0 0;
+        padding: 16px 18px;
+        border-radius: var(--radius);
+        border: 1px solid rgba(253,203,110,0.22);
+        background: linear-gradient(180deg, rgba(253,203,110,0.09), rgba(253,203,110,0.03));
+        font-size: 0.87rem;
+        color: #d9d2c3;
+    }
+    .notice b { color: #ffe2a8; font-weight: 600; }
+    .notice .ico { font-size: 1.15rem; line-height: 1.35; }
+
+    /* ---------- панель фильтров ---------- */
+    .toolbar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        margin: 26px -16px 0;
+        padding: 12px 16px;
+        backdrop-filter: blur(14px);
+        background: rgba(11,15,25,0.82);
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .toolbar-inner {
+        max-width: 1120px; margin: 0 auto;
+        display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+    }
+    .search {
+        flex: 1 1 240px; min-width: 180px; position: relative;
+    }
+    .search input {
+        width: 100%;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        color: var(--text);
+        font: inherit;
+        font-size: 0.9rem;
+        padding: 10px 14px 10px 38px;
+        outline: none;
+        transition: border-color .2s, box-shadow .2s;
+    }
+    .search input::placeholder { color: #6f768c; }
+    .search input:focus { border-color: rgba(74,158,255,0.55); box-shadow: 0 0 0 3px rgba(74,158,255,0.12); }
+    .search .lens { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: #6f768c; font-size: .95rem; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+        font: inherit; font-size: 0.83rem;
+        display: inline-flex; align-items: center; gap: 7px;
+        padding: 8px 13px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: rgba(255,255,255,0.02);
+        color: var(--text-dim);
+        cursor: pointer;
+        transition: all .18s ease;
+        white-space: nowrap;
+    }
+    .chip:hover { color: var(--text); background: var(--surface-hover); }
+    .chip.active {
+        color: #04121a;
+        background: linear-gradient(135deg, var(--accent), var(--accent2));
+        border-color: transparent;
+        font-weight: 600;
+    }
+    .chip-n {
+        font-size: 0.72rem;
+        opacity: .75;
+        background: rgba(0,0,0,0.18);
+        border-radius: 999px;
+        padding: 1px 6px;
+        min-width: 20px;
+        text-align: center;
+    }
+    .chip:not(.active) .chip-n { background: rgba(255,255,255,0.06); }
+
+    /* ---------- группы и карточки ---------- */
+    .group { margin-top: 38px; }
+    .group-title {
+        display: flex; align-items: center; gap: 10px;
+        font-size: 1.15rem; font-weight: 700; letter-spacing: -0.3px;
+        margin-bottom: 16px;
+    }
+    .group-emoji { font-size: 1.15rem; }
+    .group-count {
+        font-size: 0.72rem; font-weight: 600; color: var(--text-dim);
+        border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px;
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+        gap: 18px;
+    }
+
+    .card {
+        display: flex; flex-direction: column;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 18px;
+        transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+    }
+    .card:hover {
+        transform: translateY(-3px);
+        border-color: rgba(74,158,255,0.32);
+        box-shadow: 0 14px 34px rgba(0,0,0,0.35);
+    }
+    .card[hidden] { display: none; }
+
+    .card-head { display: flex; gap: 14px; align-items: center; }
+    .app-icon {
+        width: 58px; height: 58px; border-radius: 15px; flex-shrink: 0;
+        object-fit: cover;
+        background: #0e1422;
+        box-shadow: 0 6px 16px rgba(0,0,0,0.35);
+    }
+    .app-icon-blank {
+        display: flex; align-items: center; justify-content: center;
+        font-weight: 700; color: var(--text-dim); font-size: 1.3rem;
+    }
+    .titles { min-width: 0; }
+    .titles h3 {
+        font-size: 1.02rem; font-weight: 700; letter-spacing: -0.2px;
+        line-height: 1.3;
+        overflow: hidden; text-overflow: ellipsis;
+    }
+    .sub { font-size: 0.76rem; color: var(--text-dim); margin-top: 3px; }
+
+    .desc {
+        font-size: 0.875rem; color: #b8bdd0;
+        margin: 13px 0 0;
+        display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .store-row { margin-top: 8px; }
+    .store { font-size: 0.75rem; color: #6f8fb8; text-decoration: none; border-bottom: 1px dashed rgba(111,143,184,0.4); }
+    .store:hover { color: var(--accent); }
+
+    .shots {
+        display: flex; gap: 8px;
+        margin: 14px 0 0;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(255,255,255,0.14) transparent;
+    }
+    .shots::-webkit-scrollbar { height: 5px; }
+    .shots::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.14); border-radius: 99px; }
+
+    .shot {
+        flex: 0 0 auto;
+        border: 0; padding: 0; background: #0e1422; cursor: zoom-in;
+        border-radius: 10px; overflow: hidden;
+        height: 148px;
+        transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .shot:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.45); }
+    .shot img { height: 100%; width: auto; display: block; }
+
+    .shots-empty {
+        align-items: center; justify-content: center;
+        height: 56px;
+        border: 1px dashed rgba(255,255,255,0.1);
+        border-radius: 10px;
+        color: #5f6579;
+        font-size: 0.78rem;
+        overflow: hidden;
+    }
+
+    .meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 16px; }
+    .pill {
+        font-size: 0.72rem; color: var(--text-dim);
+        background: rgba(255,255,255,0.045);
+        border-radius: 8px; padding: 4px 9px;
+        white-space: nowrap;
+    }
+    .pill:last-child { font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; font-size: 0.68rem; }
+
+    .aab-note { font-size: 0.72rem; color: #e0b877; margin-top: 8px; }
+
+    .dl {
+        margin-top: auto;
+        display: flex; align-items: center; gap: 10px;
+        padding: 11px 16px;
+        border-radius: 12px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.9rem;
+        color: #05121a;
+        background: linear-gradient(135deg, var(--accent), var(--accent2));
+        box-shadow: 0 8px 22px rgba(74,158,255,0.22);
+        transition: filter .18s ease, transform .18s ease;
+    }
+    .dl:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .dl-icon { font-size: 0.95rem; }
+    .dl-size { margin-left: auto; font-size: 0.78rem; font-weight: 600; opacity: .72; }
+
+    .empty-state {
+        display: none;
+        text-align: center;
+        color: var(--text-dim);
+        padding: 60px 0;
+        font-size: 0.95rem;
+    }
+    .empty-state.show { display: block; }
+
+    /* ---------- лайтбокс ---------- */
+    .lightbox {
+        position: fixed; inset: 0; z-index: 100;
+        display: none;
+        align-items: center; justify-content: center;
+        background: rgba(5,8,14,0.9);
+        backdrop-filter: blur(6px);
+        padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+        max-height: calc(100vh - 96px);
+        max-width: min(96vw, 640px);
+        border-radius: 14px;
+        box-shadow: 0 24px 60px rgba(0,0,0,0.6);
+        background: #0e1422;
+    }
+    .lb-btn {
+        position: absolute;
+        border: 1px solid rgba(255,255,255,0.14);
+        background: rgba(20,26,42,0.9);
+        color: #e8eaf6;
+        width: 44px; height: 44px;
+        border-radius: 50%;
+        font-size: 1.15rem;
+        cursor: pointer;
+        display: flex; align-items: center; justify-content: center;
+        transition: background .18s ease, border-color .18s ease;
+    }
+    .lb-btn:hover { background: rgba(30,40,64,0.95); border-color: rgba(74,158,255,0.5); }
+    .lb-prev { left: 18px; top: 50%; transform: translateY(-50%); }
+    .lb-next { right: 18px; top: 50%; transform: translateY(-50%); }
+    .lb-close { right: 18px; top: 18px; }
+    .lb-caption {
+        position: absolute; bottom: 18px; left: 0; right: 0;
+        text-align: center; color: var(--text-dim); font-size: 0.82rem;
+    }
+
+    footer {
+        text-align: center;
+        padding: 48px 0 8px;
+        color: var(--text-dim);
+        font-size: 0.85rem;
+    }
+    footer a { color: var(--accent2); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+    .divider {
+        width: 48px; height: 3px; border-radius: 2px;
+        background: linear-gradient(90deg, var(--accent), var(--accent2));
+        margin: 0 auto 20px;
+    }
+
+    @media (max-width: 560px) {
+        .card { padding: 15px; }
+        .shot { height: 128px; }
+        .toolbar { margin: 22px -16px 0; }
+        .notice { font-size: 0.82rem; }
+        .toolbar-inner { gap: 10px; }
+        .chips {
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            width: calc(100% + 32px);
+            margin: 0 -16px;
+            padding: 2px 16px 4px;
+            scrollbar-width: none;
+        }
+        .chips::-webkit-scrollbar { display: none; }
+        .group-title { font-size: 1.05rem; }
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <a class="back" href="index.html">← CraftingLiveGames</a>
+
+    <header class="hero">
+        <div class="logo">CLG</div>
+        <h1>Архив закрытых проектов</h1>
+        <p>Приложения и игры студии, которые когда-то были в Google Play, так и не вышли или были сняты с публикации. Мы сохранили их здесь — с иконками, описаниями, скриншотами и оригинальными установочными файлами.</p>
+        <div class="stats">
+            <span><b>38</b> приложений</span>
+            <span><b>526 МБ</b> файлов</span>
+            <span>2017–2025</span>
+            <span>Android <b>4.1 – 13</b></span>
+        </div>
+    </header>
+
+    <div class="notice">
+        <span class="ico">⚠️</span>
+        <div>
+            <b>Это архив, а не поддержка.</b> Приложения сняты с публикации и больше не обновляются: часть может не работать на новых версиях Android, а серверные функции — не отвечать. APK — оригинальные сборки с подписью разработчика, без изменений. Устанавливайте только если понимаете, что делаете.
+        </div>
+    </div>
+
+    <div class="toolbar">
+        <div class="toolbar-inner">
+            <label class="search">
+                <span class="lens">🔎</span>
+                <input id="q" type="search" placeholder="Поиск по названию или описанию…" autocomplete="off">
+            </label>
+            <div class="chips">
+        <button class="chip active" data-filter="all">Все<span class="chip-n">38</span></button>
+        <button class="chip" data-filter="games">🎮 Игры<span class="chip-n">8</span></button>
+        <button class="chip" data-filter="study">📚 Учёба<span class="chip-n">7</span></button>
+        <button class="chip" data-filter="launcher">🪟 Лаунчеры и оформление<span class="chip-n">7</span></button>
+        <button class="chip" data-filter="tools">🧰 Утилиты<span class="chip-n">14</span></button>
+        <button class="chip" data-filter="wallpapers">🖼️ Обои<span class="chip-n">2</span></button>
+            </div>
+        </div>
+    </div>
+
+    <main id="list">
+    <section class="group" data-sec="games">
+      <h2 class="group-title"><span class="group-emoji">🎮</span>Игры<span class="group-count">8</span></h2>
+      <div class="grid">
+      <article class="card" data-sec="games"
+        data-search="doesn&#x27;t fit com.nera.doesntfit прототип на gamemaker про еду, которая никак не влезает. одна из ранних внутренних игр студии.">
+        <div class="card-head">
+          <img class="app-icon" src="archive/icons/com.nera.doesntfit.png" alt="" loading="lazy">
+          <div class="titles">
+            <h3>Doesn&#x27;t fit</h3>
+            <div class="sub"></div>
+          </div>
+        </div>
+        <p class="desc">Прототип на GameMaker про еду, которая никак не влезает. Одна из ранних внутренних игр студии.</p>
+
+        <div class="shots shots-empty"><span>Скриншоты не сохранились</span></div>
+        <div class="meta">
+          <span class="pill">Android 4.1 – 12</span>
+          <span class="pill">v1.1.4</span>
+          <span class="pill">com.nera.doesntfit</span>
+        </div>
+        
+        <a class="dl" href="archive/apk/com.nera.doesntfit.apk" download>
+          <span class="dl-icon">⬇</span>
+          <span>Скачать APK</span>
+          <span class="dl-size">19,4 МБ</span>
+        </a>
+      </article>
+      <article class="card" data-sec="games"
+        data-search="for easy money com.tos.foreasymoney игровой симулятор подработки: герой увидел объявление о работе на gg.ru и пошёл кликать кирпичи на стройке, чтобы прокормить семью.">
+        <div class="card-head">
+          <img class="app-icon" src="archive/icons/com.TOS.ForEasyMoney.png" alt="" loading="lazy">
+          <div class="titles">
+            <h3>For Easy Money</h3>
+            <div class="sub">19 октября 2021 · Симулятор</div>
+          </div>
+        </div>
+        <p class="desc">Игровой симулятор подработки: герой увидел объявление о работе на gg.ru и пошёл кликать кирпичи на стройке, чтобы прокормить семью.</p>
+
+        <div class="shots"><button class="shot" type="button" data-full="archive/screens/com.TOS.ForEasyMoney/1.jpg" data-name="For Easy Money"><img src="archive/screens/com.TOS.ForEasyMoney/1.jpg" alt="For Easy Money — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/com.TOS.ForEasyMoney/2.jpg" data-name="For Easy Money"><img src="archive/screens/com.TOS.ForEasyMoney/2.jpg" alt="For Easy Money — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/com.TOS.ForEasyMoney/3.jpg" data-name="For Easy Money"><img src="archive/screens/com.TOS.ForEasyMoney/3.jpg" alt="For Easy Money — скриншот 3" loading="lazy"></button></div>
+        <div class="meta">
+          <span class="pill">Android 4.4 – 11</span>
+          <span class="pill">v0.0.3</span>
+          <span class="pill">com.TOS.ForEasyMoney</span>
+        </div>
+        
+        <a class="dl" href="archive/apk/com.TOS.ForEasyMoney.apk" download>
+          <span class="dl-icon">⬇</span>
+          <span>Скачать APK</span>
+          <span class="dl-size">20,1 МБ</span>
+        </a>
+      </article>
+      <article class="card" data-sec="games"
+        data-search="fruits and bombs com.nera.sasa.fruits аркада на реакцию: тапайте только по фруктам и не задевайте бомбы. простая механика, быстрый темп и рекорд на счётчике.">
+        <div class="card-head">
+          <img class="app-icon" src="archive/icons/com.nera.sasa.fruits.png" alt="" loading="lazy">
+          <div class="titles">
+            <h3>Fruits and bombs</h3>
+            <div class="sub">23 февраля 2022 · Аркады</div>
+          </div>
+        </div>
+        <p class="desc">Аркада на реакцию: тапайте только по фруктам и не задевайте бомбы. Простая механика, быстрый темп и рекорд на счётчике.</p>
+
+        <div class="shots"><button class="shot" type="button" data-full="archive/screens/com.nera.sasa.fruits/1.jpg" data-name="Fruits and bombs"><img src="archive/screens/com.nera.sasa.fruits/1.jpg" alt="Fruits and bombs — скриншот 1" loading="lazy"></button></div>
+        <div class="meta">
+          <span class="pill">Android 4.1 – 11</span>
+          <span class="pill">v1.0.0</span>
+          <span class="pill">com.nera.sasa.fruits</span>
+        </div>
+        
+        <a class="dl" href="archive/apk/com.nera.sasa.fruits.apk" download>
+          <span class="dl-icon">⬇</span>
+          <span>Скачать APK</span>
+          <span class="dl-size">18,2 МБ</span>
+        </a>
+      </article>
+      <article class="card" data-sec="games"
+        data-search="just platformer pro com.nera.justplatformer платформер без рекламы: уровни с препятствиями, прыжки и монеты. pro-версия той же игры, что публиковалась под именем justplatformer.">
+        <div class="card-head">
+          <img class="app-icon" src="archive/icons/com.Nera.JustPlatformer.png" alt="" loading="lazy">
+          <div class="titles">
+            <h3>Just Platformer Pro</h3>
+            <div class="sub">26 октября 2021 · Приключения</div>
+          </div>
+        </div>
+        <p class="desc">Платформер без рекламы: уровни с препятствиями, прыжки и монеты. Pro-версия той же игры, что публиковалась под именем JustPlatformer.</p>
+        <div class="store-row"><a class="store" href="https://apkpure.net/just-platformer-pro/com.Nera.JustPlatformer" target="_blank" rel="noopener nofollow">страница в архиве APKPure</a></div>
+        <div class="shots"><button class="shot" type="button" data-full="archive/screens/com.Nera.JustPlatformer/1.jpg" data-name="Just Platformer Pro"><img src="archive/screens/com.Nera.JustPlatformer/1.jpg" alt="Just Platformer Pro — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/com.Nera.JustPlatformer/2.jpg" data-name="Just Platformer Pro"><img src="archive/screens/com.Nera.JustPlatformer/2.jpg" alt="Just Platformer Pro — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/com.Nera.JustPlatformer/3.jpg" data-name="Just Platformer Pro"><img src="archive/screens/com.Nera.JustPlatformer/3.jpg" alt="Just Platformer Pro — скриншот 3" loading="lazy"></button></div>
+        <div class="meta">
+          <span class="pill">Android 4.4 – 11</span>
+          <span class="pill">v0.4</span>
+          <span class="pill">com.Nera.JustPlatformer</span>
+        </div>
+        
+        <a class="dl" href="archive/apk/com.Nera.JustPlatformer.apk" download>
+          <span class="dl-icon">⬇</span>
+          <span>Скачать APK</span>
+          <span class="dl-size">21,2 МБ</span>
+        </a>
+      </article>
+      <article class="card" data-sec="games"
+        data-search="online clicker com.nera.online.clicker классический онлайн-кликер: тапайте, копите очки и сравнивайте результат с другими игроками.">
+        <div class="card-head">
+          <div class="app-icon app-icon-blank">?</div>
+          <div class="titles">
+            <h3>Online Clicker</h3>
+            <div class="sub">12 марта 2022 · Казуальные</div>
+          </div>
+        </div>
+        <p class="desc">Классический онлайн-кликер: тапайте, копите очки и сравнивайте результат с другими игроками.</p>
+        <div class="store-row"><a class="store" href="https://apkpure.net/online-clicker/com.nera.online.clicker" target="_blank" rel="noopener nofollow">страница в архиве APKPure</a></div>
+        <div class="shots"><button class="shot" type="button" data-full="archive/screens/com.nera.online.clicker/1.jpg" data-name="Online Clicker"><img src="archive/screens/com.nera.online.clicker/1.jpg" alt="Online Clicker — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/com.nera.online.clicker/2.jpg" data-name="Online Clicker"><img src="archive/screens/com.nera.online.clicker/2.jpg" alt="Online Clicker — скриншот 2" loading="lazy"></button></div>
+        <div class="meta">
+          <span class="pill">Android 5.0 – 12</span>
+          <span class="pill">v1.0</span>
+          <span class="pill">com.nera.online.clicker</span>
+        </div>
+        
+        <a class="dl" href="archive/apk/com.nera.online.clicker.apk" download>
+          <span class="dl-icon">⬇</span>
+          <span>Скачать APK</span>
+          <span class="dl-size">3,8 МБ</span>
+        </a>
+      </article>
+      <article class="card" data-sec="games"
+        data-search="plates com.nera.plates ранняя мини-игра студии на движке gamemaker. сохранившаяся сборка без поддержки — из тех проектов, что жили в переписке и на тестах, а не в магазине.">
+        <div class="card-head">
+          <img class="app-icon" src="archive/icons/com.nera.plates.png" alt="" loading="lazy">
+          <div class="titles">
+            <h3>Plates</h3>
+            <div class="sub"></div>
+          </div>
+        </div>
+        <p class="desc">Ранняя мини-игра студии на движке GameMaker. Сохранившаяся сборка без поддержки — из тех проектов, что жили в переписке и на тестах, а не в магазине.</p>
+
+        <div class="shots shots-empty"><span>Скриншоты не сохранились</span></div>
+        <div class="meta">
+          <span class="pill">Android 5.0 – 11</span>
+          <span class="pill">v1.0.2</span>
+          <span class="pill">com.nera.plates</span>
+        </div>
+        
+        <a class="dl" href="archive/apk/com.nera.plates.apk" download>
+          <span class="dl-icon">⬇</span>
+          <span>Скачать APK</span>
+          <span class="dl-size">19,0 МБ</span>
+        </a>
+      </article>
+      <article class="card" data-sec="games"
+        data-search="tetramino metro ui tetramino.metroui.clg тетрис в оформлении metro: классические фигуры, сенсорное управление, рост скорости и счёт.">
+        <div class="card-head">
+          <img class="app-icon" src="archive/icons/tetramino.metroui.clg.png" alt="" loading="lazy">
+          <div class="titles">
+            <h3>Tetramino Metro UI</h3>
+            <div class="sub">16 марта 2022 · Головоломки</div>
+          </div>
+        </div>
+        <p class="desc">Тетрис в оформлении Metro: классические фигуры, сенсорное управление, рост скорости и счёт.</p>
+
+        <div class="shots"><button class="shot" type="button" data-full="archive/screens/tetramino.metroui.clg/1.jpg" data-name="Tetramino Metro UI"><img src="archive/screens/tetramino.metroui.clg/1.jpg" alt="Tetramino Metro UI — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/tetramino.metroui.clg/2.jpg" data-name="Tetramino Metro UI"><img src="archive/screens/tetramino.metroui.clg/2.jpg" alt="Tetramino Metro UI — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/tetramino.metroui.clg/3.jpg" data-name="Tetramino Metro UI"><img src="archive/screens/tetramino.metroui.clg/3.jpg" alt="Tetramino Metro UI — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/tetramino.metroui.clg/4.jpg" data-name="Tetramino Metro UI"><img src="archive/screens/tetramino.metroui.clg/4.jpg" alt="Tetramino Metro UI — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/tetramino.metroui.clg/5.jpg" data-name="Tetramino Metro UI"><img src="archive/screens/tetramino.metroui.clg/5.jpg" alt="Tetramino Metro UI — скриншот 5" loading="lazy"></button></div>
+        <div class="meta">
+          <span class="pill">Android 5.0 – 12</span>
+          <span class="pill">v1.0</span>
+          <span class="pill">tetramino.metroui.clg</span>
+        </div>
+        
+        <a class="dl" href="archive/apk/tetramino.metroui.clg.apk" download>
+          <span class="dl-icon">⬇</span>
+          <span>Скачать APK</span>
+          <span class="dl-size">9,3 МБ</span>
+        </a>
+      </article>
+      <article class="card" data-sec="games"
+        data-search="ymlu 2 com.nera.ymlu2 платформер в пурпурных, фиолетовых и серых тонах — продолжение первой ymlu. простое управление и уровни, собранные вручную.">
+        <div class="card-head">
+          <img class="app-icon" src="archive/icons/com.nera.ymlu2.png" alt="" loading="lazy">
+          <div class="titles">
+            <h3>Ymlu 2</h3>
+            <div class="sub">1 февраля 2024 · Аркады</div>
+          </div>
+        </div>
+        <p class="desc">Платформер в пурпурных, фиолетовых и серых тонах — продолжение первой Ymlu. Простое управление и уровни, собранные вручную.</p>
+        <div class="store-row"><a class="store" href="https://apkpure.net/ymlu-2/com.nera.ymlu2" target="_blank" rel="noopener nofollow">страница в архиве APKPure</a></div>
+        <div class="shots"><button class="shot" type="button" data-full="archive/screens/com.nera.ymlu2/1.jpg" data-name="Ymlu 2"><img src="archive/screens/com.nera.ymlu2/1.jpg" alt="Ymlu 2 — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/com.nera.ymlu2/2.jpg" data-name="Ymlu 2"><img src="archive/screens/com.nera.ymlu2/2.jpg" alt="Ymlu 2 — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/com.nera.ymlu2/3.jpg" data-name="Ymlu 2"><img src="archive/screens/com.nera.ymlu2/3.jpg" alt="Ymlu 2 — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/com.nera.ymlu2/4.jpg" data-name="Ymlu 2"><img src="archive/screens/com.nera.ymlu2/4.jpg" alt="Ymlu 2 — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/com.nera.ymlu2/5.jpg" data-name="Ymlu 2"><img src="archive/screens/com.nera.ymlu2/5.jpg" alt="Ymlu 2 — скриншот 5" loading="lazy"></button></div>
+        <div class="meta">
+          <span class="pill">Android 5.0 – 13</span>
+          <span class="pill">v1.0.9</span>
+          <span class="pill">com.nera.ymlu2</span>
+        </div>
+        
+        <a class="dl" href="archive/apk/com.nera.ymlu2.apk" download>
+          <span class="dl-icon">⬇</span>
+          <span>Скачать APK</span>
+          <span class="dl-size">32,0 МБ</span>
+        </a>
+      </article>
+      </div>
+    </section>
+    <section class="group" data-sec="study">
+      <h2 class="group-title"><span class="group-emoji">📚</span>Учёба<span class="group-count">7</span></h2>
+      <div class="grid">
+      <article class="card" data-sec="study"
+        data-search="гдз лабейко «экономическая теория» labeiko.econ.teor.clg готовые ответы и разборы задач по экономической теории о. а. лабейко.">
+        <div class="card-head">
+          <img class="app-icon" src="archive/icons/labeiko.econ.teor.clg.png" alt="" loading="lazy">
+          <div class="titles">
+            <h3>ГДЗ Лабейко «Экономическая теория»</h3>
+            <div class="sub"></div>
+          </div>
+        </div>
+        <p class="desc">Готовые ответы и разборы задач по экономической теории О. А. Лабейко.</p>
+
+        <div class="shots shots-empty"><span>Скриншоты не сохранились</span></div>
+        <div class="meta">
+          <span class="pill">Android 5.0 – 11</span>
+          <span class="pill">v1.1</span>
+          <span class="pill">labeiko.econ.teor.clg</span>
+        </div>
+        
+        <a class="dl" href="archive/apk/labeiko.econ.teor.clg.apk" download>
+          <span class="dl-icon">⬇</span>
+          <span>Скачать APK</span>
+          <span class="dl-size">59,1 МБ</span>
+        </a>
+      </article>
+      <article class="card" data-sec="study"
+        data-search="гдз сотник «механика материалов» gdz.sotnik.clg решебник к методичке л. л. сотника: разобранные лабораторные и задачи по механике материалов.">
+        <div class="card-head">
+          <img class="app-icon" src="archive/icons/gdz.sotnik.clg.png" alt="" loading="lazy">
+          <div class="titles">
+            <h3>ГДЗ Сотник «Механика материалов»</h3>
+            <div class="sub">10 февраля 2022 · Образование</div>
+          </div>
+        </div>
+        <p class="desc">Решебник к методичке Л. Л. Сотника: разобранные лабораторные и задачи по механике материалов.</p>
+
+        <div class="shots"><button class="shot" type="button" data-full="archive/screens/gdz.sotnik.clg/1.jpg" data-name="ГДЗ Сотник «Механика материалов»"><img src="archive/screens/gdz.sotnik.clg/1.jpg" alt="ГДЗ Сотник «Механика материалов» — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/gdz.sotnik.clg/2.jpg" data-name="ГДЗ Сотник «Механика материалов»"><img src="archive/screens/gdz.sotnik.clg/2.jpg" alt="ГДЗ Сотник «Механика материалов» — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/gdz.sotnik.clg/3.jpg" data-name="ГДЗ Сотник «Механика материалов»"><img src="archive/screens/gdz.sotnik.clg/3.jpg" alt="ГДЗ Сотник «Механика материалов» — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/gdz.sotnik.clg/4.jpg" data-name="ГДЗ Сотник «Механика материалов»"><img src="archive/screens/gdz.sotnik.clg/4.jpg" alt="ГДЗ Сотник «Механика материалов» — скриншот 4" loading="lazy"></button></div>
+        <div class="meta">
+          <span class="pill">Android 5.0 – 11</span>
+          <span class="pill">v1.0</span>
+          <span class="pill">gdz.sotnik.clg</span>
+        </div>
+        
+        <a class="dl" href="archive/apk/gdz.sotnik.clg.apk" download>
+          <span class="dl-icon">⬇</span>
+          <span>Скачать APK</span>
+          <span class="dl-size">11,0 МБ</span>
+        </a>
+      </article>
+      <article class="card" data-sec="study"
+        data-search="словарь мюллера com.wordbookmuller англо-русский словарь мюллера в телефоне: около 300 000 слов, офлайн-поиск и быстрый доступ к переводу.">
+        <div class="card-head">
+          <img class="app-icon" src="archive/icons/com.wordbookmuller.png" alt="" loading="lazy">
+          <div class="titles">
+            <h3>Словарь Мюллера</h3>
+            <div class="sub">22 декабря 2021 · Образование</div>
+          </div>
+        </div>
+        <p class="desc">Англо-русский словарь Мюллера в телефоне: около 300 000 слов, офлайн-поиск и быстрый доступ к переводу.</p>
+
+        <div class="shots"><button class="shot" type="button" data-full="archive/screens/com.wordbookmuller/1.jpg" data-name="Словарь Мюллера"><img src="archive/screens/com.wordbookmuller/1.jpg" alt="Словарь Мюллера — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/com.wordbookmuller/2.jpg" data-name="Словарь Мюллера"><img src="archive/screens/com.wordbookmuller/2.jpg" alt="Словарь Мюллера — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/com.wordbookmuller/3.jpg" data-name="Словарь Мюллера"><img src="archive/screens/com.wordbookmuller/3.jpg" alt="Словарь Мюллера — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/com.wordbookmuller/4.jpg" data-name="Словарь Мюллера"><img src="archive/screens/com.wordbookmuller/4.jpg" alt="Словарь Мюллера — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/com.wordbookmuller/5.jpg" data-name="Словарь Мюллера"><img src="archive/screens/com.wordbookmuller/5.jpg" alt="Словарь Мюллера — скриншот 5" loading="lazy"></button></div>
+        <div class="meta">
+          <span class="pill">Android 5.0 – 11</span>
+          <span class="pill">v5.0</span>
+          <span class="pill">com.wordbookmuller</span>
+        </div>
+        
+        <a class="dl" href="archive/apk/com.wordbookmuller.apk" download>
+          <span class="dl-icon">⬇</span>
+          <span>Скачать APK</span>
+          <span class="dl-size">1,6 МБ</span>
+        </a>
+      </article>
+      <article class="card" data-sec="study"
+        data-search="титульник уср баргу titul.barsu генератор титульных листов для уср баргу: заполняете данные — приложение собирает готовый документ.">
+        <div class="card-head">
+          <img class="app-icon" src="archive/icons/titul.barsu.png" alt="" loading="lazy">
+          <div class="titles">
+            <h3>Титульник УСР БарГУ</h3>
+            <div class="sub">11 сентября 2025 · Образование</div>
+          </div>
+        </div>
+        <p class="desc">Генератор титульных листов для УСР БарГУ: заполняете данные — приложение собирает готовый документ.</p>
+
+        <div class="shots"><button class="shot" type="button" data-full="archive/screens/titul.barsu/1.jpg" data-name="Титульник УСР БарГУ"><img src="archive/screens/titul.barsu/1.jpg" alt="Титульник УСР БарГУ — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/titul.barsu/2.jpg" data-name="Титульник УСР БарГУ"><img src="archive/screens/titul.barsu/2.jpg" alt="Титульник УСР БарГУ — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/titul.barsu/3.jpg" data-name="Титульник УСР БарГУ"><img src="archive/screens/titul.barsu/3.jpg" alt="Титульник УСР БарГУ — скриншот 3" loading="lazy"></button></div>
+        <div class="meta">
+          <span class="pill">Android 5.0 – 10</span>
+          <span class="pill">v1.0</span>
+          <span class="pill">titul.barsu</span>
+        </div>
+        
+        <a class="dl" href="archive/apk/titul.barsu.apk" download>
+          <span class="dl-icon">⬇</span>
+          <span>Скачать APK</span>
+          <span class="dl-size">4,2 МБ</span>
+        </a>
+      </article>
+      <article class="card" data-sec="study"
+        data-search="шпоры maker (beta) com.shpora.maker.clg конструктор шпор: вопросы и ответы, компактная вёрстка, экспорт в png и обмен файлами .clgshp. бета-ветка проекта.">
+        <div class="card-head">
+          <img class="app-icon" src="archive/icons/com.shpora.maker.clg.png" alt="" loading="lazy">
+          <div class="titles">
+            <h3>Шпоры Maker (BETA)</h3>
+            <div class="sub">5 октября 2022 · Образование</div>
+          </div>
+        </div>
+        <p class="desc">Конструктор шпор: вопросы и ответы, компактная вёрстка, экспорт в PNG и обмен файлами .clgshp. Бета-ветка проекта.</p>
+
+        <div class="shots"><button class="shot" type="button" data-full="archive/screens/com.shpora.maker.clg/1.jpg" data-name="Шпоры Maker (BETA)"><img src="archive/screens/com.shpora.maker.clg/1.jpg" alt="Шпоры Maker (BETA) — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/com.shpora.maker.clg/2.jpg" data-name="Шпоры Maker (BETA)"><img src="archive/screens/com.shpora.maker.clg/2.jpg" alt="Шпоры Maker (BETA) — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/com.shpora.maker.clg/3.jpg" data-name="Шпоры Maker (BETA)"><img src="archive/screens/com.shpora.maker.clg/3.jpg" alt="Шпоры Maker (BETA) — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/com.shpora.maker.clg/4.jpg" data-name="Шпоры Maker (BETA)"><img src="archive/screens/com.shpora.maker.clg/4.jpg" alt="Шпоры Maker (BETA) — скриншот 4" loading="lazy"></button></div>
+        <div class="meta">
+          <span class="pill">Android 5.0 – 11</span>
+          <span class="pill">v1.0</span>
+          <span class="pill">com.shpora.maker.clg</span>
+        </div>
+        
+        <a class="dl" href="archive/apk/com.shpora.maker.clg.apk" download>
+          <span class="dl-icon">⬇</span>
+          <span>Скачать APK</span>
+          <span class="dl-size">5,6 МБ</span>
+        </a>
+      </article>
+      <article class="card" data-sec="study"
+        data-search="шпоры maker pro com.shpora.maker.clg.pro платная версия конструктора шпор без ограничений: создание, печать и экспорт электронных шпор.">
+        <div class="card-head">
+          <img class="app-icon" src="archive/icons/com.shpora.maker.clg.pro.png" alt="" loading="lazy">
+          <div class="titles">
+            <h3>Шпоры Maker PRO</h3>
+            <div class="sub"></div>
+          </div>
+        </div>
+        <p class="desc">Платная версия конструктора шпор без ограничений: создание, печать и экспорт электронных шпор.</p>
+
+        <div class="shots shots-empty"><span>Скриншоты не сохранились</span></div>
+        <div class="meta">
+          <span class="pill">Android 5.0 – 11</span>
+          <span class="pill">v4.0</span>
+          <span class="pill">com.shpora.maker.clg.pro</span>
+        </div>
+        
+        <a class="dl" href="archive/apk/com.shpora.maker.clg.pro.apk" download>
+          <span class="dl-icon">⬇</span>
+          <span>Скачать APK</span>
+          <span class="dl-size">3,9 МБ</span>
+        </a>
+      </article>
+      <article class="card" data-sec="study"
+        data-search="язык программирования ъ com.nera.lang_0x42a эзотерический тьюринг-полный язык «ъ»: описание синтаксиса и примеры программ в одном приложении.">
+        <div class="card-head">
+          <img class="app-icon" src="archive/icons/com.nera.lang_0x42a.png" alt="" loading="lazy">
+          <div class="titles">
+            <h3>Язык программирования Ъ</h3>
+            <div class="sub">18 мая 2022 · Инструменты</div>
+          </div>
+        </div>
+        <p class="desc">Эзотерический тьюринг-полный язык «Ъ»: описание синтаксиса и примеры программ в одном приложении.</p>
+
+        <div class="shots"><button class="shot" type="button" data-full="archive/screens/com.nera.lang_0x42a/1.jpg" data-name="Язык программирования Ъ"><img src="archive/screens/com.nera.lang_0x42a/1.jpg" alt="Язык программирования Ъ — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/com.nera.lang_0x42a/2.jpg" data-name="Язык программирования Ъ"><img src="archive/screens/com.nera.lang_0x42a/2.jpg" alt="Язык программирования Ъ — скриншот 2" loading="lazy"></button></div>
+        <div class="meta">
+          <span class="pill">Android 4.4 – 12</span>
+          <span class="pill">v1.0.6</span>
+          <span class="pill">com.nera.lang_0x42a</span>
+        </div>
+        
+        <a class="dl" href="archive/apk/com.nera.lang_0x42a.apk" download>
+          <span class="dl-icon">⬇</span>
+          <span>Скачать APK</span>
+          <span class="dl-size">2,0 МБ</span>
+        </a>
+      </article>
+      </div>
+    </section>
+    <section class="group" data-sec="launcher">
+      <h2 class="group-title"><span class="group-emoji">🪟</span>Лаунчеры и оформление<span class="group-count">7</span></h2>
+      <div class="grid">
+      <article class="card" data-sec="launcher"
+        data-search="metro ui галерея metro.ui.gallery.clg галерея в стиле windows phone: быстрый просмотр фотографий через webview, простой редактор и metro-дизайн.">
+        <div class="card-head">
+          <img class="app-icon" src="archive/icons/metro.ui.gallery.clg.png" alt="" loading="lazy">
+          <div class="titles">
+            <h3>Metro UI Галерея</h3>
+            <div class="sub">10 марта 2022 · Инструменты</div>
+          </div>
+        </div>
+        <p class="desc">Галерея в стиле Windows Phone: быстрый просмотр фотографий через WebView, простой редактор и Metro-дизайн.</p>
+
+        <div class="shots"><button class="shot" type="button" data-full="archive/screens/metro.ui.gallery.clg/1.jpg" data-name="Metro UI Галерея"><img src="archive/screens/metro.ui.gallery.clg/1.jpg" alt="Metro UI Галерея — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/metro.ui.gallery.clg/2.jpg" data-name="Metro UI Галерея"><img src="archive/screens/metro.ui.gallery.clg/2.jpg" alt="Metro UI Галерея — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/metro.ui.gallery.clg/3.jpg" data-name="Metro UI Галерея"><img src="archive/screens/metro.ui.gallery.clg/3.jpg" alt="Metro UI Галерея — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/metro.ui.gallery.clg/4.jpg" data-name="Metro UI Галерея"><img src="archive/screens/metro.ui.gallery.clg/4.jpg" alt="Metro UI Галерея — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/metro.ui.gallery.clg/5.jpg" data-name="Metro UI Галерея"><img src="archive/screens/metro.ui.gallery.clg/5.jpg" alt="Metro UI Галерея — скриншот 5" loading="lazy"></button></div>
+        <div class="meta">
+          <span class="pill">Android 5.0 – 11</span>
+          <span class="pill">v1.0</span>
+          <span class="pill">metro.ui.gallery.clg</span>
+        </div>
+        
+        <a class="dl" href="archive/apk/metro.ui.gallery.clg.apk" download>
+          <span class="dl-icon">⬇</span>
+          <span>Скачать APK</span>
+          <span class="dl-size">8,4 МБ</span>
+        </a>
+      </article>
+      <article class="card" data-sec="launcher"
+        data-search="start 11 — app manager start11.app.manager.clg менеджер приложений в стиле меню «пуск»: 13 вариантов оформления (win 11/10/8/7/xp, macos, ubuntu и другие), закрепление и удаление программ.">
+        <div class="card-head">
+          <img class="app-icon" src="archive/icons/start11.app.manager.clg.png" alt="" loading="lazy">
+          <div class="titles">
+            <h3>Start 11 — App Manager</h3>
+            <div class="sub">2 мая 2022 · Персонализация</div>
+          </div>
+        </div>
+        <p class="desc">Менеджер приложений в стиле меню «Пуск»: 13 вариантов оформления (Win 11/10/8/7/XP, macOS, Ubuntu и другие), закрепление и удаление программ.</p>
+
+        <div class="shots"><button class="shot" type="button" data-full="archive/screens/start11.app.manager.clg/1.jpg" data-name="Start 11 — App Manager"><img src="archive/screens/start11.app.manager.clg/1.jpg" alt="Start 11 — App Manager — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/start11.app.manager.clg/2.jpg" data-name="Start 11 — App Manager"><img src="archive/screens/start11.app.manager.clg/2.jpg" alt="Start 11 — App Manager — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/start11.app.manager.clg/3.jpg" data-name="Start 11 — App Manager"><img src="archive/screens/start11.app.manager.clg/3.jpg" alt="Start 11 — App Manager — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/start11.app.manager.clg/4.jpg" data-name="Start 11 — App Manager"><img src="archive/screens/start11.app.manager.clg/4.jpg" alt="Start 11 — App Manager — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/start11.app.manager.clg/5.jpg" data-name="Start 11 — App Manager"><img src="archive/screens/start11.app.manager.clg/5.jpg" alt="Start 11 — App Manager — скриншот 5" loading="lazy"></button></div>
+        <div class="meta">
+          <span class="pill">Android 5.0 – 11</span>
+          <span class="pill">v1.0</span>
+          <span class="pill">start11.app.manager.clg</span>
+        </div>
+        
+        <a class="dl" href="archive/apk/start11.app.manager.clg.apk" download>
+          <span class="dl-icon">⬇</span>
+          <span>Скачать APK</span>
+          <span class="dl-size">5,7 МБ</span>
+        </a>
+      </article>
+      <article class="card" data-sec="launcher"
+        data-search="tesla phone launcher tesla.phone.launcher лаунчер в стиле tesla: минималистичный рабочий стол, фирменные обои и оформление «телефона будущего».">
+        <div class="card-head">
+          <img class="app-icon" src="archive/icons/tesla.phone.launcher.png" alt="" loading="lazy">
+          <div class="titles">
+            <h3>Tesla Phone Launcher</h3>
+            <div class="sub">24 февраля 2022 · Персонализация</div>
+          </div>
+        </div>
+        <p class="desc">Лаунчер в стиле Tesla: минималистичный рабочий стол, фирменные обои и оформление «телефона будущего».</p>
+
+        <div class="shots"><button class="shot" type="button" data-full="archive/screens/tesla.phone.launcher/1.jpg" data-name="Tesla Phone Launcher"><img src="archive/screens/tesla.phone.launcher/1.jpg" alt="Tesla Phone Launcher — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/tesla.phone.launcher/2.jpg" data-name="Tesla Phone Launcher"><img src="archive/screens/tesla.phone.launcher/2.jpg" alt="Tesla Phone Launcher — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/tesla.phone.launcher/3.jpg" data-name="Tesla Phone Launcher"><img src="archive/screens/tesla.phone.launcher/3.jpg" alt="Tesla Phone Launcher — скриншот 3" loading="lazy"></button></div>
+        <div class="meta">
+          <span class="pill">Android 5.0 – 11</span>
+          <span class="pill">v3.0</span>
+          <span class="pill">tesla.phone.launcher</span>
+        </div>
+        
+        <a class="dl" href="archive/apk/tesla.phone.launcher.apk" download>
+          <span class="dl-icon">⬇</span>
+          <span>Скачать APK</span>
+          <span class="dl-size">2,2 МБ</span>
+        </a>
+      </article>
+      <article class="card" data-sec="launcher"
+        data-search="win 11 launcher win11.launcher.clg полноценный лаунчер в стиле windows 11: рабочий стол, меню «пуск», заметки, калькулятор, браузер, музыка, фото и файлы внутри одного приложения.">
+        <div class="card-head">
+          <img class="app-icon" src="archive/icons/win11.launcher.clg.png" alt="" loading="lazy">
+          <div class="titles">
+            <h3>Win 11 Launcher</h3>
+            <div class="sub"></div>
+          </div>
+        </div>
+        <p class="desc">Полноценный лаунчер в стиле Windows 11: рабочий стол, меню «Пуск», заметки, калькулятор, браузер, музыка, фото и файлы внутри одного приложения.</p>
+
+        <div class="shots shots-empty"><span>Скриншоты не сохранились</span></div>
+        <div class="meta">
+          <span class="pill">Android 5.0 – 11</span>
+          <span class="pill">v12.0</span>
+          <span class="pill">win11.launcher.clg</span>
+        </div>
+        <div class="aab-note">Только AAB: собирается в APK через bundletool</div>
+        <a class="dl" href="archive/apk/win11.launcher.clg.aab" download>
+          <span class="dl-icon">⬇</span>
+          <span>Скачать AAB</span>
+          <span class="dl-size">9,4 МБ</span>
+        </a>
+      </article>
+      <article class="card" data-sec="launcher"
+        data-search="win music player lite win.mp.lite.clg музыкальный плеер для поклонников windows media player: локальные треки, обложки и оформление в духе metro.">
+        <div class="card-head">
+          <img class="app-icon" src="archive/icons/win.mp.lite.clg.png" alt="" loading="lazy">
+          <div class="titles">
+            <h3>Win Music Player Lite</h3>
+            <div class="sub">15 января 2024 · Музыка и аудио</div>
+          </div>
+        </div>
+        <p class="desc">Музыкальный плеер для поклонников Windows Media Player: локальные треки, обложки и оформление в духе Metro.</p>
+
+        <div class="shots"><button class="shot" type="button" data-full="archive/screens/win.mp.lite.clg/1.jpg" data-name="Win Music Player Lite"><img src="archive/screens/win.mp.lite.clg/1.jpg" alt="Win Music Player Lite — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/win.mp.lite.clg/2.jpg" data-name="Win Music Player Lite"><img src="archive/screens/win.mp.lite.clg/2.jpg" alt="Win Music Player Lite — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/win.mp.lite.clg/3.jpg" data-name="Win Music Player Lite"><img src="archive/screens/win.mp.lite.clg/3.jpg" alt="Win Music Player Lite — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/win.mp.lite.clg/4.jpg" data-name="Win Music Player Lite"><img src="archive/screens/win.mp.lite.clg/4.jpg" alt="Win Music Player Lite — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/win.mp.lite.clg/5.jpg" data-name="Win Music Player Lite"><img src="archive/screens/win.mp.lite.clg/5.jpg" alt="Win Music Player Lite — скриншот 5" loading="lazy"></button></div>
+        <div class="meta">
+          <span class="pill">Android 5.0 – 12</span>
+          <span class="pill">v1.0</span>
+          <span class="pill">win.mp.lite.clg</span>
+        </div>
+        
+        <a class="dl" href="archive/apk/win.mp.lite.clg.apk" download>
+          <span class="dl-icon">⬇</span>
+          <span>Скачать APK</span>
+          <span class="dl-size">5,7 МБ</span>
+        </a>
+      </article>
+      <article class="card" data-sec="launcher"
+        data-search="windroid setting com.settingwindroid настройки в стиле windows 10: плиточный интерфейс и демонстрационные экраны системы.">
+        <div class="card-head">
+          <img class="app-icon" src="archive/icons/com.settingwindroid.png" alt="" loading="lazy">
+          <div class="titles">
+            <h3>Windroid Setting</h3>
+            <div class="sub">21 января 2022 · Персонализация</div>
+          </div>
+        </div>
+        <p class="desc">Настройки в стиле Windows 10: плиточный интерфейс и демонстрационные экраны системы.</p>
+
+        <div class="shots"><button class="shot" type="button" data-full="archive/screens/com.settingwindroid/1.jpg" data-name="Windroid Setting"><img src="archive/screens/com.settingwindroid/1.jpg" alt="Windroid Setting — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/com.settingwindroid/2.jpg" data-name="Windroid Setting"><img src="archive/screens/com.settingwindroid/2.jpg" alt="Windroid Setting — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/com.settingwindroid/3.jpg" data-name="Windroid Setting"><img src="archive/screens/com.settingwindroid/3.jpg" alt="Windroid Setting — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/com.settingwindroid/4.jpg" data-name="Windroid Setting"><img src="archive/screens/com.settingwindroid/4.jpg" alt="Windroid Setting — скриншот 4" loading="lazy"></button></div>
+        <div class="meta">
+          <span class="pill">Android 5.0 – 11</span>
+          <span class="pill">v3.0</span>
+          <span class="pill">com.settingwindroid</span>
+        </div>
+        
+        <a class="dl" href="archive/apk/com.settingwindroid.apk" download>
+          <span class="dl-icon">⬇</span>
+          <span>Скачать APK</span>
+          <span class="dl-size">1,7 МБ</span>
+        </a>
+      </article>
+      <article class="card" data-sec="launcher"
+        data-search="wp setting metro ui style windows.phone.setting.clg настройки в стиле windows phone 7.8: список приложений, звуковые профили, обои, экран блокировки и замер скорости интернета.">
+        <div class="card-head">
+          <img class="app-icon" src="archive/icons/windows.phone.setting.clg.png" alt="" loading="lazy">
+          <div class="titles">
+            <h3>WP Setting Metro UI style</h3>
+            <div class="sub">15 декабря 2021 · Инструменты</div>
+          </div>
+        </div>
+        <p class="desc">Настройки в стиле Windows Phone 7.8: список приложений, звуковые профили, обои, экран блокировки и замер скорости интернета.</p>
+
+        <div class="shots"><button class="shot" type="button" data-full="archive/screens/windows.phone.setting.clg/1.jpg" data-name="WP Setting Metro UI style"><img src="archive/screens/windows.phone.setting.clg/1.jpg" alt="WP Setting Metro UI style — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/windows.phone.setting.clg/2.jpg" data-name="WP Setting Metro UI style"><img src="archive/screens/windows.phone.setting.clg/2.jpg" alt="WP Setting Metro UI style — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/windows.phone.setting.clg/3.jpg" data-name="WP Setting Metro UI style"><img src="archive/screens/windows.phone.setting.clg/3.jpg" alt="WP Setting Metro UI style — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/windows.phone.setting.clg/4.jpg" data-name="WP Setting Metro UI style"><img src="archive/screens/windows.phone.setting.clg/4.jpg" alt="WP Setting Metro UI style — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/windows.phone.setting.clg/5.jpg" data-name="WP Setting Metro UI style"><img src="archive/screens/windows.phone.setting.clg/5.jpg" alt="WP Setting Metro UI style — скриншот 5" loading="lazy"></button></div>
+        <div class="meta">
+          <span class="pill">Android 5.0 – 11</span>
+          <span class="pill">v1.0</span>
+          <span class="pill">windows.phone.setting.clg</span>
+        </div>
+        
+        <a class="dl" href="archive/apk/windows.phone.setting.clg.apk" download>
+          <span class="dl-icon">⬇</span>
+          <span>Скачать APK</span>
+          <span class="dl-size">4,0 МБ</span>
+        </a>
+      </article>
+      </div>
+    </section>
+    <section class="group" data-sec="tools">
+      <h2 class="group-title"><span class="group-emoji">🧰</span>Утилиты<span class="group-count">14</span></h2>
+      <div class="grid">
+      <article class="card" data-sec="tools"
+        data-search="clg vpn vpn.clg бесплатный vpn без рекламы: одно нажатие для подключения и выбор сервера.">
+        <div class="card-head">
+          <img class="app-icon" src="archive/icons/vpn.clg.png" alt="" loading="lazy">
+          <div class="titles">
+            <h3>CLG VPN</h3>
+            <div class="sub">7 ноября 2022 · Инструменты</div>
+          </div>
+        </div>
+        <p class="desc">Бесплатный VPN без рекламы: одно нажатие для подключения и выбор сервера.</p>
+
+        <div class="shots"><button class="shot" type="button" data-full="archive/screens/vpn.clg/1.jpg" data-name="CLG VPN"><img src="archive/screens/vpn.clg/1.jpg" alt="CLG VPN — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/vpn.clg/2.jpg" data-name="CLG VPN"><img src="archive/screens/vpn.clg/2.jpg" alt="CLG VPN — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/vpn.clg/3.jpg" data-name="CLG VPN"><img src="archive/screens/vpn.clg/3.jpg" alt="CLG VPN — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/vpn.clg/4.jpg" data-name="CLG VPN"><img src="archive/screens/vpn.clg/4.jpg" alt="CLG VPN — скриншот 4" loading="lazy"></button></div>
+        <div class="meta">
+          <span class="pill">Android 5.0 – 11</span>
+          <span class="pill">v1.0</span>
+          <span class="pill">vpn.clg</span>
+        </div>
+        
+        <a class="dl" href="archive/apk/vpn.clg.apk" download>
+          <span class="dl-icon">⬇</span>
+          <span>Скачать APK</span>
+          <span class="dl-size">9,7 МБ</span>
+        </a>
+      </article>
+      <article class="card" data-sec="tools"
+        data-search="crafting livegames publisher official.clg.publisher официальное приложение издательства: контакты, ссылки на проекты студии и новости.">
+        <div class="card-head">
+          <img class="app-icon" src="archive/icons/official.clg.publisher.png" alt="" loading="lazy">
+          <div class="titles">
+            <h3>Crafting LiveGames Publisher</h3>
+            <div class="sub">7 мая 2021 · Бизнес</div>
+          </div>
+        </div>
+        <p class="desc">Официальное приложение издательства: контакты, ссылки на проекты студии и новости.</p>
+
+        <div class="shots"><button class="shot" type="button" data-full="archive/screens/official.clg.publisher/1.jpg" data-name="Crafting LiveGames Publisher"><img src="archive/screens/official.clg.publisher/1.jpg" alt="Crafting LiveGames Publisher — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/official.clg.publisher/2.jpg" data-name="Crafting LiveGames Publisher"><img src="archive/screens/official.clg.publisher/2.jpg" alt="Crafting LiveGames Publisher — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/official.clg.publisher/3.jpg" data-name="Crafting LiveGames Publisher"><img src="archive/screens/official.clg.publisher/3.jpg" alt="Crafting LiveGames Publisher — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/official.clg.publisher/4.jpg" data-name="Crafting LiveGames Publisher"><img src="archive/screens/official.clg.publisher/4.jpg" alt="Crafting LiveGames Publisher — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/official.clg.publisher/5.jpg" data-name="Crafting LiveGames Publisher"><img src="archive/screens/official.clg.publisher/5.jpg" alt="Crafting LiveGames Publisher — скриншот 5" loading="lazy"></button></div>
+        <div class="meta">
+          <span class="pill">Android 5.0 – 11</span>
+          <span class="pill">v4.0</span>
+          <span class="pill">official.clg.publisher</span>
+        </div>
+        
+        <a class="dl" href="archive/apk/official.clg.publisher.apk" download>
+          <span class="dl-icon">⬇</span>
+          <span>Скачать APK</span>
+          <span class="dl-size">0,6 МБ</span>
+        </a>
+      </article>
+      <article class="card" data-sec="tools"
+        data-search="hello world nera.helloworld самое первое тестовое приложение студии: одно окно и приветствие. точка отсчёта, с которой всё началось.">
+        <div class="card-head">
+          <img class="app-icon" src="archive/icons/nera.helloworld.png" alt="" loading="lazy">
+          <div class="titles">
+            <h3>Hello World</h3>
+            <div class="sub"></div>
+          </div>
+        </div>
+        <p class="desc">Самое первое тестовое приложение студии: одно окно и приветствие. Точка отсчёта, с которой всё началось.</p>
+
+        <div class="shots shots-empty"><span>Скриншоты не сохранились</span></div>
+        <div class="meta">
+          <span class="pill">Android 4.4 – 12</span>
+          <span class="pill">v0.1</span>
+          <span class="pill">nera.helloworld</span>
+        </div>
+        
+        <a class="dl" href="archive/apk/nera.helloworld.apk" download>
+          <span class="dl-icon">⬇</span>
+          <span>Скачать APK</span>
+          <span class="dl-size">1,8 МБ</span>
+        </a>
+      </article>
+      <article class="card" data-sec="tools"
+        data-search="metro pdf reader com.pdfreader.windowsphone читалка pdf в стиле metro: список документов, плавная прокрутка страниц и аккуратная типографика.">
+        <div class="card-head">
+          <img class="app-icon" src="archive/icons/com.pdfreader.windowsphone.png" alt="" loading="lazy">
+          <div class="titles">
+            <h3>Metro PDF Reader</h3>
+            <div class="sub">26 июля 2022 · Инструменты</div>
+          </div>
+        </div>
+        <p class="desc">Читалка PDF в стиле Metro: список документов, плавная прокрутка страниц и аккуратная типографика.</p>
+
+        <div class="shots"><button class="shot" type="button" data-full="archive/screens/com.pdfreader.windowsphone/1.jpg" data-name="Metro PDF Reader"><img src="archive/screens/com.pdfreader.windowsphone/1.jpg" alt="Metro PDF Reader — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/com.pdfreader.windowsphone/2.jpg" data-name="Metro PDF Reader"><img src="archive/screens/com.pdfreader.windowsphone/2.jpg" alt="Metro PDF Reader — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/com.pdfreader.windowsphone/3.jpg" data-name="Metro PDF Reader"><img src="archive/screens/com.pdfreader.windowsphone/3.jpg" alt="Metro PDF Reader — скриншот 3" loading="lazy"></button></div>
+        <div class="meta">
+          <span class="pill">Android 5.0 – 11</span>
+          <span class="pill">v2.0</span>
+          <span class="pill">com.pdfreader.windowsphone</span>
+        </div>
+        
+        <a class="dl" href="archive/apk/com.pdfreader.windowsphone.apk" download>
+          <span class="dl-icon">⬇</span>
+          <span>Скачать APK</span>
+          <span class="dl-size">2,9 МБ</span>
+        </a>
+      </article>
+      <article class="card" data-sec="tools"
+        data-search="oskar — голосовой ассистент com.oskar.kylo.altoul.com многофункциональный голосовой ассистент: распознавание речи, звонки, поиск и ответы голосом.">
+        <div class="card-head">
+          <img class="app-icon" src="archive/icons/com.oskar.kylo.altoul.com.png" alt="" loading="lazy">
+          <div class="titles">
+            <h3>Oskar — голосовой ассистент</h3>
+            <div class="sub">8 октября 2022 · Инструменты</div>
+          </div>
+        </div>
+        <p class="desc">Многофункциональный голосовой ассистент: распознавание речи, звонки, поиск и ответы голосом.</p>
+
+        <div class="shots"><button class="shot" type="button" data-full="archive/screens/com.oskar.kylo.altoul.com/1.jpg" data-name="Oskar — голосовой ассистент"><img src="archive/screens/com.oskar.kylo.altoul.com/1.jpg" alt="Oskar — голосовой ассистент — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/com.oskar.kylo.altoul.com/2.jpg" data-name="Oskar — голосовой ассистент"><img src="archive/screens/com.oskar.kylo.altoul.com/2.jpg" alt="Oskar — голосовой ассистент — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/com.oskar.kylo.altoul.com/3.jpg" data-name="Oskar — голосовой ассистент"><img src="archive/screens/com.oskar.kylo.altoul.com/3.jpg" alt="Oskar — голосовой ассистент — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/com.oskar.kylo.altoul.com/4.jpg" data-name="Oskar — голосовой ассистент"><img src="archive/screens/com.oskar.kylo.altoul.com/4.jpg" alt="Oskar — голосовой ассистент — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/com.oskar.kylo.altoul.com/5.jpg" data-name="Oskar — голосовой ассистент"><img src="archive/screens/com.oskar.kylo.altoul.com/5.jpg" alt="Oskar — голосовой ассистент — скриншот 5" loading="lazy"></button></div>
+        <div class="meta">
+          <span class="pill">Android 5.0 – 12</span>
+          <span class="pill">v11.10</span>
+          <span class="pill">com.oskar.kylo.altoul.com</span>
+        </div>
+        
+        <a class="dl" href="archive/apk/com.oskar.kylo.altoul.com.apk" download>
+          <span class="dl-icon">⬇</span>
+          <span>Скачать APK</span>
+          <span class="dl-size">4,6 МБ</span>
+        </a>
+      </article>
+      <article class="card" data-sec="tools"
+        data-search="prime для таймера сообщений vk prime.timer.vk.clg премиум-дополнение к «таймеру сообщений vk» с расширенными возможностями планирования.">
+        <div class="card-head">
+          <img class="app-icon" src="archive/icons/prime.timer.vk.clg.png" alt="" loading="lazy">
+          <div class="titles">
+            <h3>Prime для Таймера сообщений VK</h3>
+            <div class="sub">27 февраля 2023 · Инструменты</div>
+          </div>
+        </div>
+        <p class="desc">Премиум-дополнение к «Таймеру сообщений VK» с расширенными возможностями планирования.</p>
+        <div class="store-row"><a class="store" href="https://apkpure.net/prime-%D0%B4%D0%BB%D1%8F-%D1%82%D0%B0%D0%B9%D0%BC%D0%B5%D1%80%D0%B0-%D1%81%D0%BE%D0%BE%D0%B1%D1%89%D0%B5%D0%BD%D0%B8%D0%B9-vk/prime.timer.vk.clg" target="_blank" rel="noopener nofollow">страница в архиве APKPure</a></div>
+        <div class="shots"><button class="shot" type="button" data-full="archive/screens/prime.timer.vk.clg/1.jpg" data-name="Prime для Таймера сообщений VK"><img src="archive/screens/prime.timer.vk.clg/1.jpg" alt="Prime для Таймера сообщений VK — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/prime.timer.vk.clg/2.jpg" data-name="Prime для Таймера сообщений VK"><img src="archive/screens/prime.timer.vk.clg/2.jpg" alt="Prime для Таймера сообщений VK — скриншот 2" loading="lazy"></button></div>
+        <div class="meta">
+          <span class="pill">Android 5.0 – 12</span>
+          <span class="pill">v1.0</span>
+          <span class="pill">prime.timer.vk.clg</span>
+        </div>
+        
+        <a class="dl" href="archive/apk/prime.timer.vk.clg.apk" download>
+          <span class="dl-icon">⬇</span>
+          <span>Скачать APK</span>
+          <span class="dl-size">2,7 МБ</span>
+        </a>
+      </article>
+      <article class="card" data-sec="tools"
+        data-search="rp nicks com.caffond.rpnicks подбор ников для rp-серверов и ролевых игр: лёгкое приложение с тёмной темой.">
+        <div class="card-head">
+          <img class="app-icon" src="archive/icons/com.caffond.rpnicks.png" alt="" loading="lazy">
+          <div class="titles">
+            <h3>RP Nicks</h3>
+            <div class="sub">25 июля 2021 · Развлечения</div>
+          </div>
+        </div>
+        <p class="desc">Подбор ников для RP-серверов и ролевых игр: лёгкое приложение с тёмной темой.</p>
+
+        <div class="shots"><button class="shot" type="button" data-full="archive/screens/com.caffond.rpnicks/1.jpg" data-name="RP Nicks"><img src="archive/screens/com.caffond.rpnicks/1.jpg" alt="RP Nicks — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/com.caffond.rpnicks/2.jpg" data-name="RP Nicks"><img src="archive/screens/com.caffond.rpnicks/2.jpg" alt="RP Nicks — скриншот 2" loading="lazy"></button></div>
+        <div class="meta">
+          <span class="pill">Android 5.0 – 11</span>
+          <span class="pill">v1.1</span>
+          <span class="pill">com.caffond.rpnicks</span>
+        </div>
+        
+        <a class="dl" href="archive/apk/com.caffond.rpnicks.apk" download>
+          <span class="dl-icon">⬇</span>
+          <span>Скачать APK</span>
+          <span class="dl-size">0,0 МБ</span>
+        </a>
+      </article>
+      <article class="card" data-sec="tools"
+        data-search="simple объявления simple.ads доска объявлений: публикация с фото и геолокацией, просмотр по категориям и поиск рядом.">
+        <div class="card-head">
+          <img class="app-icon" src="archive/icons/simple.ads.png" alt="" loading="lazy">
+          <div class="titles">
+            <h3>Simple Объявления</h3>
+            <div class="sub"></div>
+          </div>
+        </div>
+        <p class="desc">Доска объявлений: публикация с фото и геолокацией, просмотр по категориям и поиск рядом.</p>
+
+        <div class="shots shots-empty"><span>Скриншоты не сохранились</span></div>
+        <div class="meta">
+          <span class="pill">Android 4.4 – 11</span>
+          <span class="pill">v1.0.0</span>
+          <span class="pill">simple.ads</span>
+        </div>
+        
+        <a class="dl" href="archive/apk/simple.ads.apk" download>
+          <span class="dl-icon">⬇</span>
+          <span>Скачать APK</span>
+          <span class="dl-size">16,8 МБ</span>
+        </a>
+      </article>
+      <article class="card" data-sec="tools"
+        data-search="synapseos info com.nera.synapseos.info справочник по проекту synapseos: последние изменения, состояние разработки и новости прошивки.">
+        <div class="card-head">
+          <img class="app-icon" src="archive/icons/com.nera.synapseos.info.png" alt="" loading="lazy">
+          <div class="titles">
+            <h3>SynapseOS info</h3>
+            <div class="sub">27 июля 2021 · Образование</div>
+          </div>
+        </div>
+        <p class="desc">Справочник по проекту SynapseOS: последние изменения, состояние разработки и новости прошивки.</p>
+
+        <div class="shots"><button class="shot" type="button" data-full="archive/screens/com.nera.synapseos.info/1.jpg" data-name="SynapseOS info"><img src="archive/screens/com.nera.synapseos.info/1.jpg" alt="SynapseOS info — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/com.nera.synapseos.info/2.jpg" data-name="SynapseOS info"><img src="archive/screens/com.nera.synapseos.info/2.jpg" alt="SynapseOS info — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/com.nera.synapseos.info/3.jpg" data-name="SynapseOS info"><img src="archive/screens/com.nera.synapseos.info/3.jpg" alt="SynapseOS info — скриншот 3" loading="lazy"></button></div>
+        <div class="meta">
+          <span class="pill">Android 5.0 – 10</span>
+          <span class="pill">v1.2</span>
+          <span class="pill">com.nera.synapseos.info</span>
+        </div>
+        
+        <a class="dl" href="archive/apk/com.nera.synapseos.info.apk" download>
+          <span class="dl-icon">⬇</span>
+          <span>Скачать APK</span>
+          <span class="dl-size">3,4 МБ</span>
+        </a>
+      </article>
+      <article class="card" data-sec="tools"
+        data-search="вибратор — массажёр для тела com.kirillka.vibrator массажёр в телефоне: режимы и интенсивность вибрации, простой интерфейс, работа без интернета.">
+        <div class="card-head">
+          <img class="app-icon" src="archive/icons/com.kirillka.vibrator.png" alt="" loading="lazy">
+          <div class="titles">
+            <h3>Вибратор — массажёр для тела</h3>
+            <div class="sub">17 июля 2022 · Развлечения</div>
+          </div>
+        </div>
+        <p class="desc">Массажёр в телефоне: режимы и интенсивность вибрации, простой интерфейс, работа без интернета.</p>
+
+        <div class="shots"><button class="shot" type="button" data-full="archive/screens/com.kirillka.vibrator/1.jpg" data-name="Вибратор — массажёр для тела"><img src="archive/screens/com.kirillka.vibrator/1.jpg" alt="Вибратор — массажёр для тела — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/com.kirillka.vibrator/2.jpg" data-name="Вибратор — массажёр для тела"><img src="archive/screens/com.kirillka.vibrator/2.jpg" alt="Вибратор — массажёр для тела — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/com.kirillka.vibrator/3.jpg" data-name="Вибратор — массажёр для тела"><img src="archive/screens/com.kirillka.vibrator/3.jpg" alt="Вибратор — массажёр для тела — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/com.kirillka.vibrator/4.jpg" data-name="Вибратор — массажёр для тела"><img src="archive/screens/com.kirillka.vibrator/4.jpg" alt="Вибратор — массажёр для тела — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/com.kirillka.vibrator/5.jpg" data-name="Вибратор — массажёр для тела"><img src="archive/screens/com.kirillka.vibrator/5.jpg" alt="Вибратор — массажёр для тела — скриншот 5" loading="lazy"></button></div>
+        <div class="meta">
+          <span class="pill">Android 5.0 – 10</span>
+          <span class="pill">v1.0</span>
+          <span class="pill">com.kirillka.vibrator</span>
+        </div>
+        
+        <a class="dl" href="archive/apk/com.kirillka.vibrator.apk" download>
+          <span class="dl-icon">⬇</span>
+          <span>Скачать APK</span>
+          <span class="dl-size">6,5 МБ</span>
+        </a>
+      </article>
+      <article class="card" data-sec="tools"
+        data-search="конвертёр com.konverter.dofi конвертер величин и валют: быстрый пересчёт, понятный интерфейс и работа без лишних настроек.">
+        <div class="card-head">
+          <img class="app-icon" src="archive/icons/com.konverter.dofi.png" alt="" loading="lazy">
+          <div class="titles">
+            <h3>Конвертёр</h3>
+            <div class="sub"></div>
+          </div>
+        </div>
+        <p class="desc">Конвертер величин и валют: быстрый пересчёт, понятный интерфейс и работа без лишних настроек.</p>
+
+        <div class="shots shots-empty"><span>Скриншоты не сохранились</span></div>
+        <div class="meta">
+          <span class="pill">Android 5.0 – 11</span>
+          <span class="pill">v1.0</span>
+          <span class="pill">com.konverter.dofi</span>
+        </div>
+        
+        <a class="dl" href="archive/apk/com.konverter.dofi.apk" download>
+          <span class="dl-icon">⬇</span>
+          <span>Скачать APK</span>
+          <span class="dl-size">3,8 МБ</span>
+        </a>
+      </article>
+      <article class="card" data-sec="tools"
+        data-search="простой автодозвон auto.dialer.clg автодозвон без рекламы: номер набирается повторно, пока абонент не ответит.">
+        <div class="card-head">
+          <img class="app-icon" src="archive/icons/auto.dialer.clg.png" alt="" loading="lazy">
+          <div class="titles">
+            <h3>Простой автодозвон</h3>
+            <div class="sub">24 октября 2021 · Связь</div>
+          </div>
+        </div>
+        <p class="desc">Автодозвон без рекламы: номер набирается повторно, пока абонент не ответит.</p>
+
+        <div class="shots"><button class="shot" type="button" data-full="archive/screens/auto.dialer.clg/1.jpg" data-name="Простой автодозвон"><img src="archive/screens/auto.dialer.clg/1.jpg" alt="Простой автодозвон — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/auto.dialer.clg/2.jpg" data-name="Простой автодозвон"><img src="archive/screens/auto.dialer.clg/2.jpg" alt="Простой автодозвон — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/auto.dialer.clg/3.jpg" data-name="Простой автодозвон"><img src="archive/screens/auto.dialer.clg/3.jpg" alt="Простой автодозвон — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/auto.dialer.clg/4.jpg" data-name="Простой автодозвон"><img src="archive/screens/auto.dialer.clg/4.jpg" alt="Простой автодозвон — скриншот 4" loading="lazy"></button></div>
+        <div class="meta">
+          <span class="pill">Android 5.0 – 11</span>
+          <span class="pill">v1.0</span>
+          <span class="pill">auto.dialer.clg</span>
+        </div>
+        
+        <a class="dl" href="archive/apk/auto.dialer.clg.apk" download>
+          <span class="dl-icon">⬇</span>
+          <span>Скачать APK</span>
+          <span class="dl-size">3,9 МБ</span>
+        </a>
+      </article>
+      <article class="card" data-sec="tools"
+        data-search="сделай свой доллар com.create.your.dollar редактор банкнот: подставьте своё фото, добавьте номинал и подписи — получите собственную «долларовую» купюру.">
+        <div class="card-head">
+          <img class="app-icon" src="archive/icons/com.create.your.dollar.png" alt="" loading="lazy">
+          <div class="titles">
+            <h3>Сделай свой доллар</h3>
+            <div class="sub">17 января 2023 · Развлечения</div>
+          </div>
+        </div>
+        <p class="desc">Редактор банкнот: подставьте своё фото, добавьте номинал и подписи — получите собственную «долларовую» купюру.</p>
+
+        <div class="shots"><button class="shot" type="button" data-full="archive/screens/com.create.your.dollar/1.jpg" data-name="Сделай свой доллар"><img src="archive/screens/com.create.your.dollar/1.jpg" alt="Сделай свой доллар — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/com.create.your.dollar/2.jpg" data-name="Сделай свой доллар"><img src="archive/screens/com.create.your.dollar/2.jpg" alt="Сделай свой доллар — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/com.create.your.dollar/3.jpg" data-name="Сделай свой доллар"><img src="archive/screens/com.create.your.dollar/3.jpg" alt="Сделай свой доллар — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/com.create.your.dollar/4.jpg" data-name="Сделай свой доллар"><img src="archive/screens/com.create.your.dollar/4.jpg" alt="Сделай свой доллар — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/com.create.your.dollar/5.jpg" data-name="Сделай свой доллар"><img src="archive/screens/com.create.your.dollar/5.jpg" alt="Сделай свой доллар — скриншот 5" loading="lazy"></button></div>
+        <div class="meta">
+          <span class="pill">Android 5.0 – 10</span>
+          <span class="pill">v3.0</span>
+          <span class="pill">com.create.your.dollar</span>
+        </div>
+        
+        <a class="dl" href="archive/apk/com.create.your.dollar.apk" download>
+          <span class="dl-icon">⬇</span>
+          <span>Скачать APK</span>
+          <span class="dl-size">11,8 МБ</span>
+        </a>
+      </article>
+      <article class="card" data-sec="tools"
+        data-search="таймер сообщений vk timer.sms.vk.clg сообщение вконтакте точно по времени: выбираете диалог, текст и момент отправки.">
+        <div class="card-head">
+          <img class="app-icon" src="archive/icons/timer.sms.vk.clg.png" alt="" loading="lazy">
+          <div class="titles">
+            <h3>Таймер сообщений VK</h3>
+            <div class="sub">27 февраля 2023 · Связь</div>
+          </div>
+        </div>
+        <p class="desc">Сообщение ВКонтакте точно по времени: выбираете диалог, текст и момент отправки.</p>
+        <div class="store-row"><a class="store" href="https://apkpure.net/%D1%82%D0%B0%D0%B9%D0%BC%D0%B5%D1%80-%D1%81%D0%BE%D0%BE%D0%B1%D1%89%D0%B5%D0%BD%D0%B8%D0%B9-vk/timer.sms.vk.clg" target="_blank" rel="noopener nofollow">страница в архиве APKPure</a></div>
+        <div class="shots"><button class="shot" type="button" data-full="archive/screens/timer.sms.vk.clg/1.jpg" data-name="Таймер сообщений VK"><img src="archive/screens/timer.sms.vk.clg/1.jpg" alt="Таймер сообщений VK — скриншот 1" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/timer.sms.vk.clg/2.jpg" data-name="Таймер сообщений VK"><img src="archive/screens/timer.sms.vk.clg/2.jpg" alt="Таймер сообщений VK — скриншот 2" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/timer.sms.vk.clg/3.jpg" data-name="Таймер сообщений VK"><img src="archive/screens/timer.sms.vk.clg/3.jpg" alt="Таймер сообщений VK — скриншот 3" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/timer.sms.vk.clg/4.jpg" data-name="Таймер сообщений VK"><img src="archive/screens/timer.sms.vk.clg/4.jpg" alt="Таймер сообщений VK — скриншот 4" loading="lazy"></button><button class="shot" type="button" data-full="archive/screens/timer.sms.vk.clg/5.jpg" data-name="Таймер сообщений VK"><img src="archive/screens/timer.sms.vk.clg/5.jpg" alt="Таймер сообщений VK — скриншот 5" loading="lazy"></button></div>
+        <div class="meta">
+          <span class="pill">Android 5.0 – 12</span>
+          <span class="pill">v1.0</span>
+          <span class="pill">timer.sms.vk.clg</span>
+        </div>
+        
+        <a class="dl" href="archive/apk/timer.sms.vk.clg.apk" download>
+          <span class="dl-icon">⬇</span>
+          <span>Скачать APK</span>
+          <span class="dl-size">5,6 МБ</span>
+        </a>
+      </article>
+      </div>
+    </section>
+    <section class="group" data-sec="wallpapers">
+      <h2 class="group-title"><span class="group-emoji">🖼️</span>Обои<span class="group-count">2</span></h2>
+      <div class="grid">
+      <article class="card" data-sec="wallpapers"
+        data-search="call of duty: wallpapers wallpapers.callofduty.clg обои по мотивам call of duty: коллекция кадров и артов для рабочего стола.">
+        <div class="card-head">
+          <img class="app-icon" src="archive/icons/wallpapers.callofduty.clg.png" alt="" loading="lazy">
+          <div class="titles">
+            <h3>Call of Duty: Wallpapers</h3>
+            <div class="sub"></div>
+          </div>
+        </div>
+        <p class="desc">Обои по мотивам Call of Duty: коллекция кадров и артов для рабочего стола.</p>
+
+        <div class="shots shots-empty"><span>Скриншоты не сохранились</span></div>
+        <div class="meta">
+          <span class="pill">Android 5.0 – 11</span>
+          <span class="pill">v1.0</span>
+          <span class="pill">wallpapers.callofduty.clg</span>
+        </div>
+        
+        <a class="dl" href="archive/apk/wallpapers.callofduty.clg.apk" download>
+          <span class="dl-icon">⬇</span>
+          <span>Скачать APK</span>
+          <span class="dl-size">92,3 МБ</span>
+        </a>
+      </article>
+      <article class="card" data-sec="wallpapers"
+        data-search="wars game: wallpapers wallpapers.militarygame.clg обои в стилистике военных игр: подборка изображений под экран телефона с установкой в один тап.">
+        <div class="card-head">
+          <img class="app-icon" src="archive/icons/wallpapers.militarygame.clg.png" alt="" loading="lazy">
+          <div class="titles">
+            <h3>Wars Game: Wallpapers</h3>
+            <div class="sub"></div>
+          </div>
+        </div>
+        <p class="desc">Обои в стилистике военных игр: подборка изображений под экран телефона с установкой в один тап.</p>
+
+        <div class="shots shots-empty"><span>Скриншоты не сохранились</span></div>
+        <div class="meta">
+          <span class="pill">Android 5.0 – 11</span>
+          <span class="pill">v1.0</span>
+          <span class="pill">wallpapers.militarygame.clg</span>
+        </div>
+        
+        <a class="dl" href="archive/apk/wallpapers.militarygame.clg.apk" download>
+          <span class="dl-icon">⬇</span>
+          <span>Скачать APK</span>
+          <span class="dl-size">92,2 МБ</span>
+        </a>
+      </article>
+      </div>
+    </section>
+    </main>
+
+    <div class="empty-state" id="empty">Ничего не нашлось. Попробуйте другое название или сбросьте фильтр.</div>
+
+    <footer>
+        <div class="divider"></div>
+        <p style="margin-bottom: 10px;"><a href="index.html">← Вернуться на главную</a></p>
+        <p>Сотрудничество: <a href="mailto:craftinglivegames@gmail.com">craftinglivegames@gmail.com</a></p>
+        <p style="margin-top: 8px;">&copy; 2017–<span id="year"></span> CraftingLiveGames. Все права защищены.</p>
+    </footer>
+</div>
+
+<div class="lightbox" id="lb" aria-hidden="true">
+    <button class="lb-btn lb-prev" id="lbPrev" aria-label="Предыдущий">‹</button>
+    <img id="lbImg" src="" alt="">
+    <button class="lb-btn lb-next" id="lbNext" aria-label="Следующий">›</button>
+    <button class="lb-btn lb-close" id="lbClose" aria-label="Закрыть">✕</button>
+    <div class="lb-caption" id="lbCap"></div>
+</div>
+
+<script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ---- фильтры ----
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+    var groups = Array.prototype.slice.call(document.querySelectorAll('.group'));
+    var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+    var q = document.getElementById('q');
+    var empty = document.getElementById('empty');
+    var activeFilter = 'all';
+
+    function apply() {
+        var text = (q.value || '').trim().toLowerCase();
+        var shown = 0;
+        cards.forEach(function (c) {
+            var okSec = activeFilter === 'all' || c.dataset.sec === activeFilter;
+            var okText = !text || c.dataset.search.indexOf(text) !== -1;
+            var visible = okSec && okText;
+            c.hidden = !visible;
+            if (visible) shown++;
+        });
+        groups.forEach(function (g) {
+            var any = g.querySelectorAll('.card:not([hidden])').length > 0;
+            g.hidden = !any;
+        });
+        empty.classList.toggle('show', shown === 0);
+    }
+
+    chips.forEach(function (ch) {
+        ch.addEventListener('click', function () {
+            chips.forEach(function (x) { x.classList.remove('active'); });
+            ch.classList.add('active');
+            activeFilter = ch.dataset.filter;
+            apply();
+        });
+    });
+
+    q.addEventListener('input', apply);
+
+    // ---- лайтбокс ----
+    var lb = document.getElementById('lb');
+    var lbImg = document.getElementById('lbImg');
+    var lbCap = document.getElementById('lbCap');
+    var list = [], idx = 0;
+
+    function show(i) {
+        idx = (i + list.length) % list.length;
+        lbImg.src = list[idx].src;
+        lbCap.textContent = list[idx].name + '  ·  ' + (idx + 1) + ' / ' + list.length;
+    }
+
+    document.querySelectorAll('.shot').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var card = btn.closest('.card');
+            list = Array.prototype.slice.call(card.querySelectorAll('.shot img')).map(function (im) {
+                return { src: im.getAttribute('src'), name: card.querySelector('h3').textContent };
+            });
+            idx = Array.prototype.slice.call(card.querySelectorAll('.shot')).indexOf(btn);
+            show(idx);
+            lb.classList.add('open');
+            lb.setAttribute('aria-hidden', 'false');
+        });
+    });
+
+    function close() {
+        lb.classList.remove('open');
+        lb.setAttribute('aria-hidden', 'true');
+        lbImg.src = '';
+    }
+
+    document.getElementById('lbClose').addEventListener('click', close);
+    document.getElementById('lbPrev').addEventListener('click', function () { show(idx - 1); });
+    document.getElementById('lbNext').addEventListener('click', function () { show(idx + 1); });
+    lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+    document.addEventListener('keydown', function (e) {
+        if (!lb.classList.contains('open')) return;
+        if (e.key === 'Escape') close();
+        if (e.key === 'ArrowLeft') show(idx - 1);
+        if (e.key === 'ArrowRight') show(idx + 1);
+    });
+</script>
+</body>
+</html>

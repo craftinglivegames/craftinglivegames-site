@@ -130,6 +130,68 @@
             margin: 24px 0;
         }
 
+        .archive-cta {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 18px 20px;
+            margin: 8px 0;
+            border-radius: var(--radius);
+            text-decoration: none;
+            color: var(--text);
+            background: linear-gradient(135deg, rgba(74, 158, 255, 0.16), rgba(0, 229, 192, 0.10));
+            border: 1px solid rgba(74, 158, 255, 0.35);
+            box-shadow: 0 10px 30px rgba(74, 158, 255, 0.12);
+            transition: all 0.2s ease;
+        }
+
+        .archive-cta:hover {
+            transform: translateY(-2px);
+            border-color: rgba(0, 229, 192, 0.55);
+            box-shadow: 0 14px 34px rgba(0, 229, 192, 0.16);
+        }
+
+        .cta-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+            flex-shrink: 0;
+            background: rgba(255, 255, 255, 0.07);
+        }
+
+        .cta-body {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 0;
+        }
+
+        .cta-title {
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .cta-sub {
+            color: var(--text-dim);
+            font-size: 0.82rem;
+        }
+
+        .cta-arrow {
+            margin-left: auto;
+            color: var(--text-dim);
+            font-size: 1.1rem;
+            transition: transform 0.2s, color 0.2s;
+        }
+
+        .archive-cta:hover .cta-arrow {
+            transform: translateX(4px);
+            color: var(--accent2);
+        }
+
         .btn {
             display: flex;
             align-items: center;
@@ -274,6 +336,15 @@
                 </div>
             </div>
         </section>
+
+        <a class="archive-cta" href="archive.html">
+            <span class="cta-icon">🗄️</span>
+            <span class="cta-body">
+                <span class="cta-title">Архив закрытых проектов</span>
+                <span class="cta-sub">Приложения и игры, снятые с публикации — с описаниями, скриншотами и APK</span>
+            </span>
+            <span class="cta-arrow">→</span>
+        </a>
 
         <nav class="links">
             <a class="btn" href="https://vk.ru/craftinglive" target="_blank" rel="noopener">
