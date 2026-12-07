@@ -290,7 +290,7 @@
         border-radius: 8px; padding: 4px 9px;
         white-space: nowrap;
     }
-    .pill:last-child { font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; font-size: 0.68rem; }
+    .pill:last-child { font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; font-size: 0.66rem; white-space: normal; word-break: break-all; line-height: 1.35; }
 
     .aab-note { font-size: 0.72rem; color: #e0b877; margin-top: 8px; }
 
@@ -319,6 +319,28 @@
         font-size: 0.95rem;
     }
     .empty-state.show { display: block; }
+
+    /* ---------- как установить ---------- */
+    .help {
+        margin-top: 48px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 22px 24px;
+    }
+    .help h2 {
+        font-size: 1.05rem;
+        font-weight: 700;
+        margin-bottom: 12px;
+        display: flex; align-items: center; gap: 9px;
+    }
+    .help ol {
+        margin: 0 0 4px 20px;
+        color: #b8bdd0;
+        font-size: 0.88rem;
+    }
+    .help li { margin-bottom: 7px; }
+    .help .hint { margin-top: 10px; font-size: 0.8rem; color: var(--text-dim); }
 
     /* ---------- лайтбокс ---------- */
     .lightbox {
@@ -1372,6 +1394,18 @@
     </main>
 
     <div class="empty-state" id="empty">Ничего не нашлось. Попробуйте другое название или сбросьте фильтр.</div>
+
+    <section class="help">
+        <h2><span>📦</span> Как установить APK</h2>
+        <ol>
+            <li>Скачайте файл по кнопке «Скачать APK» — он попадёт в папку «Загрузки».</li>
+            <li>Откройте файл в загрузках или файловом менеджере и подтвердите установку.</li>
+            <li>Если Android попросит разрешение на установку из этого источника — разрешите его для браузера или файлового менеджера.</li>
+            <li>Play Protect может предупредить о приложении вне Google Play — для архивных сборок это ожидаемо, установку можно продолжить.</li>
+            <li>Если приложение не устанавливается, скорее всего оно собрано под более старую версию Android — диапазон указан на карточке.</li>
+        </ol>
+        <p class="hint">Файл Win 11 Launcher сохранён в формате AAB — он не устанавливается напрямую, для сборки APK нужен bundletool.</p>
+    </section>
 
     <footer>
         <div class="divider"></div>
