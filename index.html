@@ -253,6 +253,47 @@
             text-decoration: underline;
         }
 
+        .region-notice {
+            background: var(--surface);
+            border: 1px solid rgba(255, 118, 117, 0.28);
+            border-radius: var(--radius);
+            padding: 20px;
+            color: var(--text-dim);
+            font-size: 0.93rem;
+        }
+
+        .region-notice h2 {
+            color: var(--text);
+            font-size: 1.02rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .region-notice p {
+            margin-bottom: 10px;
+        }
+
+        .region-notice p:last-child {
+            margin-bottom: 0;
+        }
+
+        .region-notice a {
+            color: var(--accent2);
+            text-decoration: none;
+        }
+
+        .region-notice a:hover {
+            text-decoration: underline;
+        }
+
+        .geo-only[hidden] {
+            display: none !important;
+        }
+
+        #club {
+            scroll-margin-top: 16px;
+        }
+
         .btn-icon {
             width: 40px;
             height: 40px;
@@ -367,12 +408,18 @@
                 <span>Поддержать нас на DonationAlerts</span>
                 <span class="btn-arrow">→</span>
             </a>
-            <button class="btn" type="button" id="club-toggle" aria-expanded="false" aria-controls="club-panel">
+            <section class="region-notice geo-only" id="russia-terms" data-geo hidden>
+                <h2>Условия обслуживания пользователей из России в наших android-приложениях</h2>
+                <p>Техническая поддержка для пользователей из России доступна так же, как в любом другом регионе: пишите нам на <a href="mailto:craftinglivegames@gmail.com">craftinglivegames@gmail.com</a> или в наши социальные сети.</p>
+                <p>Оплата через Google Pay из России недоступна из-за санкционных ограничений. Пользователям из России по-прежнему доступно членство в клубе CLG.</p>
+                <p>Наши android-приложения рекомендуем устанавливать из <a href="https://www.rustore.ru/" target="_blank" rel="noopener">RuStore</a>.</p>
+            </section>
+            <button class="btn geo-only" type="button" id="club" data-geo aria-expanded="false" aria-controls="club-panel" hidden>
                 <span class="btn-icon">🍞</span>
                 <span>О Клубе CLG</span>
                 <span class="btn-arrow" id="club-arrow">→</span>
             </button>
-            <div class="club-panel" id="club-panel">
+            <div class="club-panel geo-only" id="club-panel" data-geo hidden>
                 <p>Если вы хотите поддерживать проект CLG на регулярной основе, помимо пожертвований на DA вы можете вносить ежемесячные пожертвования, вступив в клуб CLG на Boosty. В качестве благодарности мы будем периодически проводить розыгрыши и предоставлять дополнительный контент в продуктах нашего проекта.</p>
                 <p><a href="https://boosty.to/craftinglivegames" target="_blank" rel="noopener">Клуб CLG на Boosty →</a></p>
             </div>
@@ -389,7 +436,7 @@
         document.getElementById('year').textContent = new Date().getFullYear();
 
         (function () {
-            const toggle = document.getElementById('club-toggle');
+            const toggle = document.getElementById('club');
             const panel = document.getElementById('club-panel');
             const arrow = document.getElementById('club-arrow');
             if (!toggle || !panel) return;
@@ -410,6 +457,43 @@
             });
 
             if (location.hash === '#club') setOpen(true);
+        })();
+
+        (function () {
+            const GEO_ENDPOINT = 'https://ipapi.co/json/';
+            const ALLOWED_COUNTRIES = ['RU', 'BY'];
+            const blocks = document.querySelectorAll('[data-geo]');
+            if (!blocks.length || typeof fetch !== 'function') return;
+
+            function setVisible(visible) {
+                blocks.forEach(function (block) {
+                    if (visible) block.removeAttribute('hidden');
+                    else block.setAttribute('hidden', '');
+                });
+            }
+
+            try {
+                const controller = typeof AbortController === 'function' ? new AbortController() : null;
+                const timer = controller ? setTimeout(function () { controller.abort(); }, 5000) : null;
+
+                fetch(GEO_ENDPOINT, { signal: controller ? controller.signal : undefined, cache: 'no-store' })
+                    .then(function (response) {
+                        if (!response.ok) throw new Error('HTTP ' + response.status);
+                        return response.json();
+                    })
+                    .then(function (data) {
+                        const country = String((data && data.country_code) || '').toUpperCase();
+                        if (ALLOWED_COUNTRIES.indexOf(country) !== -1) setVisible(true);
+                    })
+                    .catch(function () {
+                        // Геолокация недоступна или заблокирована — остальной сайт работает как обычно.
+                    })
+                    .finally(function () {
+                        if (timer) clearTimeout(timer);
+                    });
+            } catch (e) {
+                // fetch/AbortController недоступны — региональные блоки остаются скрытыми.
+            }
         })();
     </script>
 </body>
