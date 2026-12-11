@@ -452,11 +452,23 @@
                 }
             }
 
+            // Плеер открывает сайт ссылкой «.../#club»: плавно доводим страницу
+            // до блока клуба, иначе пользователь видит только верх страницы.
+            function scrollToClub() {
+                if (!toggle.hasAttribute('hidden')) {
+                    toggle.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            }
+
             toggle.addEventListener('click', function () {
                 setOpen(!panel.classList.contains('open'));
             });
 
-            if (location.hash === '#club') setOpen(true);
+            if (location.hash === '#club') {
+                setOpen(true);
+                setTimeout(scrollToClub, 300);
+            }
+            window.clgScrollToClub = scrollToClub;
         })();
 
         (function () {
@@ -470,6 +482,11 @@
                     if (visible) block.removeAttribute('hidden');
                     else block.setAttribute('hidden', '');
                 });
+                // Блок клуба показываем только после гео-проверки — если
+                // пришли по ссылке #club из плеера, прокручиваем уже сейчас.
+                if (visible && location.hash === '#club' && typeof window.clgScrollToClub === 'function') {
+                    setTimeout(window.clgScrollToClub, 150);
+                }
             }
 
             try {
