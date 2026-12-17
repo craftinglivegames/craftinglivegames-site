@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CLG Button Phone Plugins (clgbtlplugins)</title>
+<style>
+:root { color-scheme: dark; }
+body { margin: 0; background: #0d1117; color: #e6edf3; font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; line-height: 1.65; }
+main { max-width: 860px; margin: 0 auto; padding: 48px 20px 80px; }
+h1 { font-size: 30px; margin: 0 0 8px; }
+h2 { font-size: 20px; margin: 32px 0 10px; color: #58d68d; }
+h3 { font-size: 17px; margin: 24px 0 8px; color: #79c0ff; }
+p, li { color: #c9d1d9; }
+a { color: #58a6ff; }
+.muted { color: #8b949e; font-size: 14px; }
+.card { background: #161b22; border: 1px solid #30363d; border-radius: 12px; padding: 20px 24px; margin-top: 20px; }
+.plugin { display: flex; flex-direction: column; gap: 10px; }
+.plugin h3 { margin: 0; }
+.btn { display: inline-block; align-self: flex-start; padding: 10px 22px; border-radius: 8px; border: 1px solid #2ea043; background: #238636; color: #fff; font-size: 16px; font-weight: 600; cursor: pointer; }
+.btn:hover { background: #2ea043; }
+.btn:disabled { opacity: .6; cursor: default; }
+.status { font-size: 14px; color: #f0883e; min-height: 20px; }
+code { background: #161b22; border: 1px solid #30363d; border-radius: 6px; padding: 1px 5px; font-size: 90%; }
+</style>
+</head>
+<body>
+<main>
+<p class="muted"><a href="index.html">craftinglivegames.xyz</a> → CLG Button Phone Launcher</p>
+<h1>CLG Button Phone Plugins</h1>
+<p class="muted">Плагины для CLG Button Phone Launcher (clgbtlplugins)</p>
+
+<h2>Что такое плагины</h2>
+<p>Плагины — это отдельные мини-приложения, которые подключаются к лаунчеру CLG Button Phone Launcher и добавляют функции, требующие особых разрешений Android или системных ролей. Сам лаунчер остаётся лёгким и не запрашивает такие разрешения: он получает от плагина только нужные данные и открывает его экраны.</p>
+<p>Плагин устанавливается отдельно, как обычное приложение. После установки включите его в лаунчере: правый рабочий стол → меню правой софт-клавиши → «Плагины» → отметить плагин → «Применить».</p>
+<p>Ответственность за работу и обработку данных в установленном плагине определяется политикой конфиденциальности лаунчера и описанием плагина ниже.</p>
+
+<h2>Список плагинов</h2>
+
+<div class="card plugin" id="sms-calls-plugin">
+  <h3>SMS &amp; Calls Plugin for BTL</h3>
+  <p class="muted">Версия 1.0 · Android 7.0 и выше</p>
+  <p>Встроенные телефон и SMS для лаунчера: журнал вызовов, пропущенные вызовы, лента SMS и MMS, отправка и приём сообщений, счётчики пропущенных вызовов и непрочитанных сообщений на рабочем столе.</p>
+  <p>Плагин содержит разрешения на доступ к SMS, MMS и журналу вызовов. Он становится обработчиком телефона и SMS по умолчанию, только если пользователь назначит его сам. Данные не передаются разработчику и не используются для рекламы.</p>
+  <button class="btn" id="get-btn" type="button">Получить</button>
+  <div class="status" id="get-status" role="status"></div>
+</div>
+
+<p class="muted" style="margin-top:32px">По вопросам работы плагинов: <a href="mailto:craftinglivegames@gmail.com">craftinglivegames@gmail.com</a></p>
+</main>
+<script>
+(function () {
+  var APK_URL = 'downloads/sms-calls-plugin-btl-1.0.apk';
+  var btn = document.getElementById('get-btn');
+  var status = document.getElementById('get-status');
+  var busy = false;
+
+  function block(msg) {
+    status.textContent = msg || 'Недоступно в Вашем регионе';
+  }
+
+  function download() {
+    var a = document.createElement('a');
+    a.href = APK_URL;
+    a.download = 'sms-calls-plugin-btl-1.0.apk';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    status.style.color = '#58d68d';
+    status.textContent = 'Загрузка файла началась.';
+  }
+
+  function checkRegion() {
+    var urls = ['https://ipwho.is/', 'https://ipapi.co/json/'];
+    function tryNext(i) {
+      if (i >= urls.length) return Promise.resolve(null);
+      return fetch(urls[i], { cache: 'no-store' })
+        .then(function (r) { if (!r.ok) throw new Error('http'); return r.json(); })
+        .then(function (data) {
+          var code = data && (data.country_code || data.countryCode || data.country);
+          if (typeof code !== 'string' || !code) throw new Error('no country');
+          return code.toUpperCase();
+        })
+        .catch(function () { return tryNext(i + 1); });
+    }
+    return tryNext(0);
+  }
+
+  btn.addEventListener('click', function () {
+    if (busy) return;
+    busy = true;
+    btn.disabled = true;
+    status.style.color = '';
+    status.textContent = 'Проверяем регион…';
+    checkRegion().then(function (country) {
+      if (country && (country === 'US' || country === 'USA')) {
+        block('Недоступно в Вашем регионе');
+        status.style.color = '#f0883e';
+      } else {
+        download();
+      }
+    }).catch(function () {
+      block('Не удалось проверить регион. Попробуйте позже.');
+      status.style.color = '#f0883e';
+    }).finally(function () {
+      busy = false;
+      btn.disabled = false;
+    });
+  });
+})();
+</script>
+</body>
+</html>
