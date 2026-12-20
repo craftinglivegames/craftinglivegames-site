@@ -39,7 +39,7 @@ code { background: #161b22; border: 1px solid #30363d; border-radius: 6px; paddi
 
 <div class="card plugin" id="sms-calls-plugin">
   <h3>SMS &amp; Calls Plugin for BTL</h3>
-  <p class="muted">Версия 1.0 · Android 7.0 и выше</p>
+  <p class="muted">Версия 1.1 · Android 7.0 и выше</p>
   <p>Встроенные телефон и SMS для лаунчера: журнал вызовов, пропущенные вызовы, лента SMS и MMS, отправка и приём сообщений, счётчики пропущенных вызовов и непрочитанных сообщений на рабочем столе.</p>
   <p>Плагин содержит разрешения на доступ к SMS, MMS и журналу вызовов. Он становится обработчиком телефона и SMS по умолчанию, только если пользователь назначит его сам. Данные не передаются разработчику и не используются для рекламы.</p>
   <button class="btn" id="get-btn" type="button">Получить</button>
@@ -50,7 +50,7 @@ code { background: #161b22; border: 1px solid #30363d; border-radius: 6px; paddi
 </main>
 <script>
 (function () {
-  var APK_URL = 'downloads/sms-calls-plugin-btl-1.0.apk';
+  var APK_URL = 'downloads/sms-calls-plugin-btl-1.1.apk';
   var btn = document.getElementById('get-btn');
   var status = document.getElementById('get-status');
   var busy = false;
@@ -62,7 +62,7 @@ code { background: #161b22; border: 1px solid #30363d; border-radius: 6px; paddi
   function download() {
     var a = document.createElement('a');
     a.href = APK_URL;
-    a.download = 'sms-calls-plugin-btl-1.0.apk';
+    a.download = 'sms-calls-plugin-btl-1.1.apk';
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
