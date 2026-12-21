@@ -310,6 +310,133 @@
             margin-bottom: 0;
         }
 
+        .help-showcase {
+            margin: 0 0 24px;
+            background: linear-gradient(160deg, rgba(74, 158, 255, 0.10), rgba(0, 229, 192, 0.05) 55%, rgba(20, 26, 42, 0.6));
+            border: 1px solid rgba(74, 158, 255, 0.25);
+            border-radius: var(--radius);
+            padding: 20px 0 14px;
+            overflow: hidden;
+        }
+
+        .help-head {
+            padding: 0 20px;
+            margin-bottom: 16px;
+        }
+
+        .help-head h2 {
+            color: var(--text);
+            font-size: 1.02rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .help-head p {
+            color: var(--text-dim);
+            font-size: 0.88rem;
+        }
+
+        .help-scroller {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            padding: 4px 20px 12px;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(74, 158, 255, 0.55) rgba(255, 255, 255, 0.05);
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .help-scroller:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: -2px;
+        }
+
+        .help-scroller::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        .help-scroller::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 3px;
+        }
+
+        .help-scroller::-webkit-scrollbar-thumb {
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+            border-radius: 3px;
+        }
+
+        .help-card {
+            flex: 0 0 240px;
+            scroll-snap-align: start;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            background: var(--surface);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 14px;
+            padding: 16px;
+            transition: all 0.2s ease;
+        }
+
+        .help-card:hover {
+            background: var(--surface-hover);
+            border-color: rgba(74, 158, 255, 0.4);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+        }
+
+        .help-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            background: rgba(74, 158, 255, 0.15);
+        }
+
+        .help-card:nth-child(2) .help-icon { background: rgba(162, 155, 254, 0.15); }
+        .help-card:nth-child(3) .help-icon { background: rgba(255, 118, 117, 0.15); }
+        .help-card:nth-child(4) .help-icon { background: rgba(253, 203, 110, 0.15); }
+        .help-card:nth-child(5) .help-icon { background: rgba(0, 229, 192, 0.13); }
+        .help-card:nth-child(6) .help-icon { background: rgba(255, 255, 255, 0.08); }
+
+        .help-card h3 {
+            color: var(--text);
+            font-size: 0.95rem;
+            font-weight: 600;
+            line-height: 1.35;
+        }
+
+        .help-card p {
+            flex: 1;
+            color: var(--text-dim);
+            font-size: 0.82rem;
+            line-height: 1.45;
+        }
+
+        .help-tag {
+            align-self: flex-start;
+            margin-top: auto;
+            padding: 3px 10px;
+            border-radius: 999px;
+            border: 1px solid rgba(0, 229, 192, 0.25);
+            background: rgba(0, 229, 192, 0.10);
+            color: var(--accent2);
+            font-size: 0.78rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .help-hint {
+            padding: 0 20px;
+            color: var(--text-dim);
+            font-size: 0.75rem;
+            opacity: 0.7;
+        }
+
         .geo-only[hidden] {
             display: none !important;
         }
@@ -449,6 +576,46 @@
             </div>
         </nav>
 
+        <section class="help-showcase" id="help">
+            <div class="help-head">
+                <h2>Витрина помощи</h2>
+                <p>Здесь отражены актуальные потребности проекта, с которыми Вы можете помочь на безвозмездной основе.</p>
+            </div>
+            <div class="help-scroller" tabindex="0" aria-label="Актуальные потребности проекта">
+                <article class="help-card">
+                    <div class="help-icon">💳</div>
+                    <h3>OpenCode Go</h3>
+                    <p>Оплата подписки на OpenCode Go.</p>
+                    <span class="help-tag">10 $/мес</span>
+                </article>
+                <article class="help-card">
+                    <div class="help-icon">🤖</div>
+                    <h3>Codex</h3>
+                    <p>Организация и оплата доступа к Codex (приоритет - GPT 6.3 Astra).</p>
+                </article>
+                <article class="help-card">
+                    <div class="help-icon">🧠</div>
+                    <h3>Claude Code</h3>
+                    <p>Организация и оплата доступа к Claude Code (приоритет - Claude Fable 5.2).</p>
+                </article>
+                <article class="help-card">
+                    <div class="help-icon">🖥️</div>
+                    <h3>Рабочая станция для локальных ИИ</h3>
+                    <span class="help-tag">3000–10000 BYN</span>
+                </article>
+                <article class="help-card">
+                    <div class="help-icon">🌐</div>
+                    <h3>Сервер для веб-сайтов и приложений</h3>
+                    <span class="help-tag">4000 BYN</span>
+                </article>
+                <article class="help-card">
+                    <div class="help-icon">💾</div>
+                    <h3>SSD/HDD 1 TB+</h3>
+                </article>
+            </div>
+            <div class="help-hint">Листайте вбок →</div>
+        </section>
+
         <section class="project-status" id="project-status">
             <h2>Статус проекта и условия сотрудничества</h2>
             <p>Статус CLG и CLG Publisher может меняться, однако в приоритете ставится некоммерческая деятельность - открытый бесплатный софт и научно-исследовательская деятельность.</p>
@@ -503,6 +670,23 @@
                 setTimeout(scrollToClub, 300);
             }
             window.clgScrollToClub = scrollToClub;
+        })();
+
+        (function () {
+            const scroller = document.querySelector('.help-scroller');
+            if (!scroller) return;
+
+            // Обычное колесо мыши прокручивает витрину вбок; у краёв
+            // отдаём прокрутку странице, чтобы не «запирать» её.
+            scroller.addEventListener('wheel', function (event) {
+                if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+                const max = scroller.scrollWidth - scroller.clientWidth;
+                if (max <= 0) return;
+                if ((event.deltaY > 0 && scroller.scrollLeft >= max) ||
+                    (event.deltaY < 0 && scroller.scrollLeft <= 0)) return;
+                event.preventDefault();
+                scroller.scrollLeft += event.deltaY;
+            }, { passive: false });
         })();
 
         (function () {
