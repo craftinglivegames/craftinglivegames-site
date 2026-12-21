@@ -286,6 +286,30 @@
             text-decoration: underline;
         }
 
+        .project-status {
+            background: var(--surface);
+            border: 1px solid rgba(74, 158, 255, 0.25);
+            border-radius: var(--radius);
+            padding: 20px;
+            color: var(--text-dim);
+            font-size: 0.93rem;
+        }
+
+        .project-status h2 {
+            color: var(--text);
+            font-size: 1.02rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .project-status p {
+            margin-bottom: 10px;
+        }
+
+        .project-status p:last-child {
+            margin-bottom: 0;
+        }
+
         .geo-only[hidden] {
             display: none !important;
         }
@@ -411,8 +435,8 @@
             <section class="region-notice geo-only" id="russia-terms" data-geo hidden>
                 <h2>Условия обслуживания пользователей из России в наших android-приложениях</h2>
                 <p>Техническая поддержка для пользователей из России доступна так же, как в любом другом регионе: пишите нам на <a href="mailto:craftinglivegames@gmail.com">craftinglivegames@gmail.com</a> или в наши социальные сети.</p>
-                <p>Оплата через Google Pay из России недоступна из-за санкционных ограничений. Пользователям из России по-прежнему доступно членство в клубе CLG.</p>
-                <p>Наши android-приложения рекомендуем устанавливать из <a href="https://www.rustore.ru/" target="_blank" rel="noopener">RuStore</a>.</p>
+                <p>Оплата через Google Pay из России недоступна из-за санкционных ограничений. Пользователям из России доступно членство в клубе CLG с эксклюзивными бонусами за подписку.</p>
+                <p>Пользователям из России наши android-приложения рекомендуем устанавливать из <a href="https://www.rustore.ru/" target="_blank" rel="noopener">RuStore</a>, если необходимое приложение там доступно.</p>
             </section>
             <button class="btn geo-only" type="button" id="club" data-geo aria-expanded="false" aria-controls="club-panel" hidden>
                 <span class="btn-icon">🍞</span>
@@ -424,6 +448,16 @@
                 <p><a href="https://boosty.to/craftinglivegames" target="_blank" rel="noopener">Клуб CLG на Boosty →</a></p>
             </div>
         </nav>
+
+        <section class="project-status" id="project-status">
+            <h2>Статус проекта и условия сотрудничества</h2>
+            <p>Статус CLG и CLG Publisher может меняться, однако в приоритет ставится некоммерческая деятельность - открытый бесплатный софт и научно-исследовательская деятельность.</p>
+            <p>CLG и CLG Publisher могут быть зарегистрированы автором проекта как товарные знаки.</p>
+            <p>CLG Publisher может быть как индивидуальным разработчиком / индивидуальным предпринимателем (физическое лицо), так и юридическим лицом: многое зависит от финансов главы проекта, актуальный статус проверяйте на соответствующих ресурсах.</p>
+            <p>При этом допускается коммерческое сотрудничество в рамках налоговых и иных законодательно-правовых актов Республики Беларусь с целью получить для развития и техоснащения проекта хоть в каком-то объёме.</p>
+            <p>Поддержка может быть как в виде пожертвований и коммерческого сотрудничества, так и в виде реакций, отзывов, рекламы и прочего, что поможет в тестировании и продвижении наших продуктов.</p>
+            <p>Спасибо, что Вы с нами и продолжаете мотивировать на новые открытия в IT!</p>
+        </section>
 
         <footer>
             <div class="divider"></div>
