@@ -5,17 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CLG Button Phone Launcher — CraftingLiveGames</title>
 <meta name="description" content="CLG Button Phone Launcher — лаунчер для кнопочных Android-телефонов: курсор, жесты, игровой центр, медиа, скринрекордер и встроенные Телефон/SMS через плагин. Скачать в Google Play, RuStore или с 4PDA.">
-<meta name="theme-color" content="#0b0f19">
+<meta name="theme-color" content="#140d08">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%234a9eff%22/><text x=%2250%22 y=%2268%22 font-size=%2244%22 font-family=%22Segoe UI%22 font-weight=%22700%22 fill=%22white%22 text-anchor=%22middle%22>CLG</text></svg>">
 <style>
     :root {
-        --bg: #0b0f19;
-        --surface: #141a2a;
-        --surface-hover: #1c2438;
-        --accent: #4a9eff;
-        --accent2: #00e5c0;
-        --text: #e8eaf6;
-        --text-dim: #9aa0b5;
+        --bg: #140d08;
+        --surface: #1f1510;
+        --surface-hover: #2a1c13;
+        --accent: #ff8a3d;
+        --accent2: #ffc266;
+        --text: #f6ece2;
+        --text-dim: #b9a89a;
         --radius: 20px;
         --line: rgba(255,255,255,0.07);
     }
@@ -39,8 +39,8 @@
         inset: -20% -10% auto -10%;
         height: 620px;
         background:
-            radial-gradient(closest-side, rgba(74,158,255,0.18), transparent 70%) 14% 0/58% 100% no-repeat,
-            radial-gradient(closest-side, rgba(0,229,192,0.14), transparent 70%) 88% 6%/52% 100% no-repeat;
+            radial-gradient(closest-side, rgba(255,138,61,0.18), transparent 70%) 14% 0/58% 100% no-repeat,
+            radial-gradient(closest-side, rgba(255,194,102,0.14), transparent 70%) 88% 6%/52% 100% no-repeat;
         pointer-events: none;
         z-index: -1;
     }
@@ -61,7 +61,7 @@
         background: rgba(255,255,255,0.02);
         transition: all .2s ease;
     }
-    .back:hover { color: var(--text); border-color: rgba(74,158,255,0.45); transform: translateX(-2px); }
+    .back:hover { color: var(--text); border-color: rgba(255,138,61,0.45); transform: translateX(-2px); }
 
     /* ---------- Hero ---------- */
     .hero {
@@ -75,8 +75,8 @@
     .app-icon {
         width: 92px; height: 92px; border-radius: 26px;
         display: flex; align-items: center; justify-content: center;
-        background: #141a2a;
-        box-shadow: 0 14px 38px rgba(74,158,255,0.4);
+        background: #1f1510;
+        box-shadow: 0 14px 38px rgba(255,138,61,0.4);
         margin-bottom: 22px;
         overflow: hidden;
         border: 1px solid rgba(255,255,255,0.1);
@@ -110,71 +110,98 @@
     /* ---------- Phone mockup ---------- */
     .phone-wrap { display: flex; justify-content: center; perspective: 1200px; }
     .phone {
-        width: min(260px, 72vw);
-        border-radius: 38px;
-        padding: 9px;
-        background: linear-gradient(160deg, #2b3448, #10151f 45%, #1b2333);
-        border: 1px solid rgba(255,255,255,0.12);
-        box-shadow: 0 30px 70px rgba(0,0,0,0.55), 0 0 0 1px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.18);
+        width: min(272px, 74vw);
+        border-radius: 34px;
+        padding: 12px 12px 16px;
+        background: linear-gradient(165deg, #3a2a20, #160f0b 45%, #241811);
+        border: 1px solid rgba(255,180,120,0.18);
+        box-shadow: 0 30px 70px rgba(0,0,0,0.6), 0 0 0 1px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.14);
         transform: rotateY(-8deg) rotateX(4deg);
         transition: transform .4s ease;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
     }
-    .phone:hover { transform: rotateY(0) rotateX(0) translateY(-4px); }
+    .phone:hover { transform: rotateY(0) rotateX(0) translateY(-5px); }
+    .phone-speaker { width: 56px; height: 5px; border-radius: 999px; background: rgba(255,255,255,0.16); margin: 2px auto 0; box-shadow: inset 0 1px 2px rgba(0,0,0,0.6); }
     .phone-screen {
-        border-radius: 30px;
-        min-height: 470px;
+        border-radius: 14px;
+        min-height: 186px;
+        padding: 12px 12px 10px;
         background:
-            radial-gradient(circle at 30% 0%, rgba(255,255,255,0.16), transparent 45%),
-            linear-gradient(165deg, #a35d8d 0%, #6d4f86 42%, #2d3450 100%);
-        padding: 16px 14px;
+            radial-gradient(circle at 30% 0%, rgba(255,255,255,0.22), transparent 45%),
+            linear-gradient(165deg, #ff9a4d 0%, #c25c33 42%, #3a2019 100%);
+        border: 1px solid rgba(0,0,0,0.35);
+        box-shadow: inset 0 0 18px rgba(0,0,0,0.35);
         display: flex;
         flex-direction: column;
         overflow: hidden;
-        position: relative;
     }
-    .phone-status { display: flex; justify-content: space-between; font-size: 9px; color: rgba(255,255,255,0.8); letter-spacing: 0.4px; }
-    .phone-clock { text-align: center; font-size: 34px; font-weight: 300; letter-spacing: -1px; margin-top: 18px; }
-    .phone-date { text-align: center; font-size: 9px; color: rgba(255,255,255,0.75); }
+    .phone-status { display: flex; justify-content: space-between; font-size: 8px; color: rgba(255,255,255,0.85); letter-spacing: 0.4px; }
+    .phone-clock { text-align: center; font-size: 28px; font-weight: 300; letter-spacing: -1px; margin-top: 8px; color: #fff; }
+    .phone-date { text-align: center; font-size: 8px; color: rgba(255,255,255,0.78); }
     .phone-counts {
-        display: flex; gap: 6px; justify-content: center; align-items: center;
-        margin: 26px 8px 0; padding: 7px 10px;
+        display: flex; gap: 8px; justify-content: center; align-items: center;
+        margin: 14px 10px 0; padding: 5px 9px;
         border-radius: 999px; background: rgba(0,0,0,0.28);
-        backdrop-filter: blur(4px);
-        font-size: 10px; color: #fff;
+        font-size: 9px; color: #fff;
     }
     .phone-counts span { display: flex; align-items: center; gap: 4px; }
-  .phone-counts b { color: #ffd166; margin-right: 3px; }
+    .phone-counts b { color: #ffd166; margin-right: 2px; }
     .phone-widget {
-        margin: 16px 6px 0;
-        padding: 10px 12px;
-        border-radius: 12px;
+        margin: 12px 4px 0;
+        padding: 8px 10px;
+        border-radius: 10px;
         background: rgba(0,0,0,0.22);
-        font-size: 9px; color: rgba(255,255,255,0.75);
+        font-size: 8px; color: rgba(255,255,255,0.75);
     }
-    .phone-widget b { display: block; color: #fff; font-size: 10px; margin-top: 2px; }
-    .phone-keys {
-        margin-top: auto;
+    .phone-widget b { display: block; color: #fff; font-size: 9px; margin-top: 2px; }
+    .phone-softkeys {
+        display: flex; justify-content: space-between;
+        padding: 0 8px;
+        font-size: 8px; color: rgba(255,214,170,0.9);
+        font-weight: 700; letter-spacing: 0.2px;
+    }
+    .phone-dpad {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
-        gap: 4px;
-        padding: 8px 4px 0;
+        grid-template-rows: repeat(3, 24px);
+        align-items: center; justify-items: center;
+        margin: 0 12px;
+        color: rgba(255,220,185,0.8);
+        font-size: 10px;
     }
-    .phone-keys i {
-        font-style: normal;
-        display: flex; flex-direction: column; align-items: center; justify-content: center;
-        height: 32px; border-radius: 9px;
-        background: rgba(255,255,255,0.13);
+    .dpad-up { grid-area: 1 / 2; }
+    .dpad-left { grid-area: 2 / 1; }
+    .dpad-ok {
+        grid-area: 2 / 2;
+        width: 40px; height: 40px; border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        background: radial-gradient(circle at 35% 30%, #ffb066, #ff7a1a 60%, #b3470a);
+        color: #2a1204; font-weight: 800; font-size: 10px;
+        box-shadow: 0 4px 10px rgba(255,122,26,0.35), inset 0 1px 0 rgba(255,255,255,0.4);
+    }
+    .dpad-right { grid-area: 2 / 3; }
+    .dpad-down { grid-area: 3 / 2; }
+    .phone-callrow { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 12px; }
+    .phone-callrow span {
+        height: 26px; border-radius: 8px;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 12px;
         border: 1px solid rgba(255,255,255,0.08);
-        font-size: 9px; color: rgba(255,255,255,0.85);
-        line-height: 1.1;
     }
-    .phone-keys i b { font-size: 11px; color: #fff; }
-    .phone-soft {
-        display: flex; justify-content: space-between;
-        padding: 10px 6px 2px;
-        font-size: 8px; color: rgba(255,255,255,0.9);
-        font-weight: 600;
+    .call-key { background: rgba(76,217,100,0.16); color: #8ff0a0; }
+    .end-key { background: rgba(255,90,90,0.16); color: #ff9a9a; }
+    .phone-numpad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 2px; }
+    .phone-numpad div {
+        height: 34px; border-radius: 9px;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        background: linear-gradient(180deg, rgba(255,255,255,0.11), rgba(255,255,255,0.04));
+        border: 1px solid rgba(255,255,255,0.08);
+        line-height: 1;
     }
+    .phone-numpad b { font-size: 12px; color: #fff; font-weight: 600; }
+    .phone-numpad small { font-size: 6px; letter-spacing: 0.6px; color: rgba(255,255,255,0.55); margin-top: 2px; }
 
     /* ---------- Stores ---------- */
     .stores { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 38px 0 0; }
@@ -189,7 +216,7 @@
         transition: all .2s ease;
         min-width: 0;
     }
-    .store:hover { background: var(--surface-hover); border-color: rgba(74,158,255,0.45); transform: translateY(-2px); box-shadow: 0 12px 30px rgba(0,0,0,0.3); }
+    .store:hover { background: var(--surface-hover); border-color: rgba(255,138,61,0.45); transform: translateY(-2px); box-shadow: 0 12px 30px rgba(0,0,0,0.3); }
     .store-icon {
         width: 38px; height: 38px; border-radius: 11px;
         display: flex; align-items: center; justify-content: center;
@@ -230,7 +257,7 @@
         flex-shrink: 0;
         border-radius: 16px;
         overflow: hidden;
-        background: #0d1117;
+        background: #1a110b;
         border: 1px solid rgba(255,255,255,0.12);
         box-shadow: 0 26px 60px rgba(0,0,0,0.55);
         transform: rotateY(-12deg) rotateX(4deg);
@@ -241,7 +268,7 @@
     .shot:nth-child(3n) { animation-delay: -4.1s; }
     .shot:hover {
         transform: rotateY(0) rotateX(0) translateY(-10px) scale(1.05);
-        box-shadow: 0 40px 80px rgba(74,158,255,0.3);
+        box-shadow: 0 40px 80px rgba(255,138,61,0.3);
         z-index: 3;
     }
     .shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -274,7 +301,7 @@
         padding: 18px;
         transition: all .2s ease;
     }
-    .feature:hover { background: var(--surface-hover); border-color: rgba(74,158,255,0.3); transform: translateY(-2px); }
+    .feature:hover { background: var(--surface-hover); border-color: rgba(255,138,61,0.3); transform: translateY(-2px); }
     .feature .ico { font-size: 1.4rem; margin-bottom: 8px; display: block; }
     .feature h3 { font-size: 0.98rem; font-weight: 700; margin-bottom: 4px; }
     .feature p { color: var(--text-dim); font-size: 0.84rem; }
@@ -287,14 +314,14 @@
         margin-top: 8px;
         padding: 22px;
         border-radius: var(--radius);
-        border: 1px solid rgba(0,229,192,0.28);
-        background: linear-gradient(160deg, rgba(0,229,192,0.10), rgba(20,26,42,0.9));
+        border: 1px solid rgba(255,194,102,0.28);
+        background: linear-gradient(160deg, rgba(255,194,102,0.10), rgba(20,26,42,0.9));
     }
     .plugin-icon {
         width: 54px; height: 54px; border-radius: 16px;
         display: flex; align-items: center; justify-content: center;
-        background: rgba(0,229,192,0.16);
-        border: 1px solid rgba(0,229,192,0.3);
+        background: rgba(255,194,102,0.16);
+        border: 1px solid rgba(255,194,102,0.3);
         font-size: 1.4rem;
     }
     .plugin-card h3 { font-size: 1.05rem; }
@@ -308,7 +335,7 @@
         border: 1px solid var(--line); border-radius: 999px; padding: 7px 13px;
         transition: all .2s ease;
     }
-    .legal-links a:hover { color: var(--text); border-color: rgba(74,158,255,0.4); }
+    .legal-links a:hover { color: var(--text); border-color: rgba(255,138,61,0.4); }
 
     footer { margin-top: 46px; text-align: center; color: var(--text-dim); font-size: 0.86rem; }
     footer .divider { width: 48px; height: 3px; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 2px; margin: 0 auto 18px; }
@@ -353,19 +380,36 @@
 
         <div class="phone-wrap" aria-hidden="true">
             <div class="phone">
+                <div class="phone-speaker"></div>
                 <div class="phone-screen">
                     <div class="phone-status"><span>3G ▲ ▮</span><span>100% ⚡</span></div>
                     <div class="phone-clock">18:53</div>
                     <div class="phone-date">Воскресенье, 20 декабря</div>
                     <div class="phone-counts"><span><b>☎</b> 0</span><span><b>✉</b> 1</span></div>
                     <div class="phone-widget">Сейчас играет<b>No active media</b></div>
-                    <div class="phone-keys">
-                        <i><b>1</b>.</i><i><b>2</b>ABC</i><i><b>3</b>DEF</i>
-                        <i><b>4</b>GHI</i><i><b>5</b>JKL</i><i><b>6</b>MNO</i>
-                        <i><b>7</b>PQRS</i><i><b>8</b>TUV</i><i><b>9</b>WXYZ</i>
-                        <i><b>*</b>+</i><i><b>0</b>␣</i><i><b>#</b>⇧</i>
-                    </div>
-                    <div class="phone-soft"><span>Меню</span><span>OK</span><span>Назад</span></div>
+                </div>
+                <div class="phone-softkeys"><span>Меню</span><span>OK</span><span>Назад</span></div>
+                <div class="phone-dpad">
+                    <span class="dpad-up">▲</span>
+                    <span class="dpad-left">◀</span>
+                    <span class="dpad-ok">OK</span>
+                    <span class="dpad-right">▶</span>
+                    <span class="dpad-down">▼</span>
+                </div>
+                <div class="phone-callrow"><span class="call-key">✆</span><span class="end-key">⏻</span></div>
+                <div class="phone-numpad">
+                    <div><b>1</b><small>.,</small></div>
+                    <div><b>2</b><small>ABC</small></div>
+                    <div><b>3</b><small>DEF</small></div>
+                    <div><b>4</b><small>GHI</small></div>
+                    <div><b>5</b><small>JKL</small></div>
+                    <div><b>6</b><small>MNO</small></div>
+                    <div><b>7</b><small>PQRS</small></div>
+                    <div><b>8</b><small>TUV</small></div>
+                    <div><b>9</b><small>WXYZ</small></div>
+                    <div><b>*</b><small>+</small></div>
+                    <div><b>0</b><small>␣</small></div>
+                    <div><b>#</b><small>⇧</small></div>
                 </div>
             </div>
         </div>

@@ -5,17 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Актуальные проекты под Android — CraftingLiveGames</title>
 <meta name="description" content="Действующие Android-проекты CraftingLiveGames: лаунчер для кнопочных телефонов CLG Button Phone Launcher и другие приложения.">
-<meta name="theme-color" content="#0b0f19">
+<meta name="theme-color" content="#140d08">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%234a9eff%22/><text x=%2250%22 y=%2268%22 font-size=%2244%22 font-family=%22Segoe UI%22 font-weight=%22700%22 fill=%22white%22 text-anchor=%22middle%22>CLG</text></svg>">
 <style>
     :root {
-        --bg: #0b0f19;
-        --surface: #141a2a;
-        --surface-hover: #1c2438;
-        --accent: #4a9eff;
-        --accent2: #00e5c0;
-        --text: #e8eaf6;
-        --text-dim: #9aa0b5;
+        --bg: #140d08;
+        --surface: #1f1510;
+        --surface-hover: #2a1c13;
+        --accent: #ff8a3d;
+        --accent2: #ffc266;
+        --text: #f6ece2;
+        --text-dim: #b9a89a;
         --radius: 20px;
         --line: rgba(255,255,255,0.07);
     }
@@ -38,8 +38,8 @@
         inset: -20% -10% auto -10%;
         height: 560px;
         background:
-            radial-gradient(closest-side, rgba(74,158,255,0.17), transparent 70%) 16% 0/58% 100% no-repeat,
-            radial-gradient(closest-side, rgba(0,229,192,0.13), transparent 70%) 86% 8%/52% 100% no-repeat;
+            radial-gradient(closest-side, rgba(255,138,61,0.17), transparent 70%) 16% 0/58% 100% no-repeat,
+            radial-gradient(closest-side, rgba(255,194,102,0.13), transparent 70%) 86% 8%/52% 100% no-repeat;
         pointer-events: none;
         z-index: -1;
     }
@@ -60,7 +60,7 @@
         background: rgba(255,255,255,0.02);
         transition: all .2s ease;
     }
-    .back:hover { color: var(--text); border-color: rgba(74,158,255,0.45); transform: translateX(-2px); }
+    .back:hover { color: var(--text); border-color: rgba(255,138,61,0.45); transform: translateX(-2px); }
 
     header.hero { text-align: center; padding: 44px 0 8px; }
 
@@ -70,7 +70,7 @@
         display: inline-flex; align-items: center; justify-content: center;
         font-weight: 800; font-size: 23px; letter-spacing: -1px; color: #fff;
         margin-bottom: 18px;
-        box-shadow: 0 10px 34px rgba(74,158,255,0.35);
+        box-shadow: 0 10px 34px rgba(255,138,61,0.35);
     }
 
     h1 {
@@ -108,8 +108,8 @@
         gap: 20px;
         padding: 24px;
         border-radius: var(--radius);
-        background: linear-gradient(160deg, rgba(74,158,255,0.10), rgba(0,229,192,0.04) 55%, rgba(20,26,42,0.9));
-        border: 1px solid rgba(74,158,255,0.25);
+        background: linear-gradient(160deg, rgba(255,138,61,0.10), rgba(255,194,102,0.04) 55%, rgba(20,26,42,0.9));
+        border: 1px solid rgba(255,138,61,0.25);
         text-decoration: none;
         color: var(--text);
         overflow: hidden;
@@ -121,20 +121,20 @@
         inset: auto -80px -120px auto;
         width: 260px; height: 260px;
         border-radius: 50%;
-        background: radial-gradient(closest-side, rgba(0,229,192,0.18), transparent 70%);
+        background: radial-gradient(closest-side, rgba(255,194,102,0.18), transparent 70%);
         pointer-events: none;
     }
     .project:hover {
         transform: translateY(-3px);
-        border-color: rgba(0,229,192,0.55);
-        box-shadow: 0 18px 46px rgba(0,0,0,0.35), 0 0 0 1px rgba(0,229,192,0.08);
+        border-color: rgba(255,194,102,0.55);
+        box-shadow: 0 18px 46px rgba(0,0,0,0.35), 0 0 0 1px rgba(255,194,102,0.08);
     }
 
     .app-icon {
         width: 78px; height: 78px; border-radius: 22px;
         display: flex; align-items: center; justify-content: center;
-        background: #141a2a;
-        box-shadow: 0 10px 28px rgba(74,158,255,0.35);
+        background: #1f1510;
+        box-shadow: 0 10px 28px rgba(255,138,61,0.35);
         flex-shrink: 0;
         overflow: hidden;
         border: 1px solid rgba(255,255,255,0.1);
@@ -173,13 +173,13 @@
         font-size: 0.86rem;
         font-weight: 600;
         text-decoration: none;
-        border: 1px solid rgba(74,158,255,0.35);
+        border: 1px solid rgba(255,138,61,0.35);
         color: var(--text);
-        background: rgba(74,158,255,0.10);
+        background: rgba(255,138,61,0.10);
         transition: all .2s ease;
     }
-    .chip:hover { background: rgba(74,158,255,0.2); border-color: rgba(74,158,255,0.6); }
-    .chip.primary { background: linear-gradient(135deg, rgba(74,158,255,0.9), rgba(0,229,192,0.85)); color: #05101d; border: 0; }
+    .chip:hover { background: rgba(255,138,61,0.2); border-color: rgba(255,138,61,0.6); }
+    .chip.primary { background: linear-gradient(135deg, rgba(255,138,61,0.9), rgba(255,194,102,0.85)); color: #1a0e05; border: 0; }
     .chip.primary:hover { filter: brightness(1.08); }
 
     .empty-card {
