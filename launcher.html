@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CLG Button Phone Launcher — CraftingLiveGames</title>
+<meta name="description" content="CLG Button Phone Launcher — лаунчер для кнопочных Android-телефонов: курсор, жесты, игровой центр, медиа, скринрекордер и встроенные Телефон/SMS через плагин. Скачать в Google Play, RuStore или с 4PDA.">
+<meta name="theme-color" content="#0b0f19">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%234a9eff%22/><text x=%2250%22 y=%2268%22 font-size=%2244%22 font-family=%22Segoe UI%22 font-weight=%22700%22 fill=%22white%22 text-anchor=%22middle%22>CLG</text></svg>">
+<style>
+    :root {
+        --bg: #0b0f19;
+        --surface: #141a2a;
+        --surface-hover: #1c2438;
+        --accent: #4a9eff;
+        --accent2: #00e5c0;
+        --text: #e8eaf6;
+        --text-dim: #9aa0b5;
+        --radius: 20px;
+        --line: rgba(255,255,255,0.07);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+        font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.65;
+        min-height: 100vh;
+        padding: 24px 16px 56px;
+        overflow-x: hidden;
+    }
+
+    body::before {
+        content: '';
+        position: fixed;
+        inset: -20% -10% auto -10%;
+        height: 620px;
+        background:
+            radial-gradient(closest-side, rgba(74,158,255,0.18), transparent 70%) 14% 0/58% 100% no-repeat,
+            radial-gradient(closest-side, rgba(0,229,192,0.14), transparent 70%) 88% 6%/52% 100% no-repeat;
+        pointer-events: none;
+        z-index: -1;
+    }
+
+    a { color: inherit; }
+    .container { max-width: 980px; width: 100%; margin: 0 auto; }
+
+    .back {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+        color: var(--text-dim);
+        font-size: 0.88rem;
+        padding: 8px 14px 8px 10px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: rgba(255,255,255,0.02);
+        transition: all .2s ease;
+    }
+    .back:hover { color: var(--text); border-color: rgba(74,158,255,0.45); transform: translateX(-2px); }
+
+    /* ---------- Hero ---------- */
+    .hero {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 34px;
+        align-items: center;
+        padding: 46px 0 10px;
+    }
+
+    .app-icon {
+        width: 92px; height: 92px; border-radius: 26px;
+        display: flex; align-items: center; justify-content: center;
+        background: #141a2a;
+        box-shadow: 0 14px 38px rgba(74,158,255,0.4);
+        margin-bottom: 22px;
+        overflow: hidden;
+        border: 1px solid rgba(255,255,255,0.1);
+    }
+    .app-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    h1 {
+        font-size: clamp(1.9rem, 5vw, 3rem);
+        font-weight: 800;
+        letter-spacing: -1.2px;
+        line-height: 1.08;
+        background: linear-gradient(120deg, #ffffff 10%, var(--accent) 58%, var(--accent2) 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+
+    .tagline { color: var(--accent2); font-weight: 600; font-size: 1.02rem; margin-top: 8px; }
+    .lead { color: var(--text-dim); font-size: 0.98rem; margin-top: 14px; max-width: 560px; }
+
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .badges span {
+        font-size: 0.76rem;
+        color: var(--text-dim);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 5px 12px;
+        background: rgba(255,255,255,0.025);
+    }
+
+    /* ---------- Phone mockup ---------- */
+    .phone-wrap { display: flex; justify-content: center; perspective: 1200px; }
+    .phone {
+        width: min(260px, 72vw);
+        border-radius: 38px;
+        padding: 9px;
+        background: linear-gradient(160deg, #2b3448, #10151f 45%, #1b2333);
+        border: 1px solid rgba(255,255,255,0.12);
+        box-shadow: 0 30px 70px rgba(0,0,0,0.55), 0 0 0 1px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.18);
+        transform: rotateY(-8deg) rotateX(4deg);
+        transition: transform .4s ease;
+    }
+    .phone:hover { transform: rotateY(0) rotateX(0) translateY(-4px); }
+    .phone-screen {
+        border-radius: 30px;
+        min-height: 470px;
+        background:
+            radial-gradient(circle at 30% 0%, rgba(255,255,255,0.16), transparent 45%),
+            linear-gradient(165deg, #a35d8d 0%, #6d4f86 42%, #2d3450 100%);
+        padding: 16px 14px;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        position: relative;
+    }
+    .phone-status { display: flex; justify-content: space-between; font-size: 9px; color: rgba(255,255,255,0.8); letter-spacing: 0.4px; }
+    .phone-clock { text-align: center; font-size: 34px; font-weight: 300; letter-spacing: -1px; margin-top: 18px; }
+    .phone-date { text-align: center; font-size: 9px; color: rgba(255,255,255,0.75); }
+    .phone-counts {
+        display: flex; gap: 6px; justify-content: center; align-items: center;
+        margin: 26px 8px 0; padding: 7px 10px;
+        border-radius: 999px; background: rgba(0,0,0,0.28);
+        backdrop-filter: blur(4px);
+        font-size: 10px; color: #fff;
+    }
+    .phone-counts span { display: flex; align-items: center; gap: 4px; }
+  .phone-counts b { color: #ffd166; margin-right: 3px; }
+    .phone-widget {
+        margin: 16px 6px 0;
+        padding: 10px 12px;
+        border-radius: 12px;
+        background: rgba(0,0,0,0.22);
+        font-size: 9px; color: rgba(255,255,255,0.75);
+    }
+    .phone-widget b { display: block; color: #fff; font-size: 10px; margin-top: 2px; }
+    .phone-keys {
+        margin-top: auto;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 4px;
+        padding: 8px 4px 0;
+    }
+    .phone-keys i {
+        font-style: normal;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        height: 32px; border-radius: 9px;
+        background: rgba(255,255,255,0.13);
+        border: 1px solid rgba(255,255,255,0.08);
+        font-size: 9px; color: rgba(255,255,255,0.85);
+        line-height: 1.1;
+    }
+    .phone-keys i b { font-size: 11px; color: #fff; }
+    .phone-soft {
+        display: flex; justify-content: space-between;
+        padding: 10px 6px 2px;
+        font-size: 8px; color: rgba(255,255,255,0.9);
+        font-weight: 600;
+    }
+
+    /* ---------- Stores ---------- */
+    .stores { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 38px 0 0; }
+    .store {
+        display: flex; align-items: center; gap: 12px;
+        padding: 15px 16px;
+        border-radius: 16px;
+        text-decoration: none;
+        color: var(--text);
+        border: 1px solid var(--line);
+        background: var(--surface);
+        transition: all .2s ease;
+        min-width: 0;
+    }
+    .store:hover { background: var(--surface-hover); border-color: rgba(74,158,255,0.45); transform: translateY(-2px); box-shadow: 0 12px 30px rgba(0,0,0,0.3); }
+    .store-icon {
+        width: 38px; height: 38px; border-radius: 11px;
+        display: flex; align-items: center; justify-content: center;
+        font-weight: 800; font-size: 1rem; flex-shrink: 0;
+    }
+    .store-icon.play { background: linear-gradient(135deg, #2bb673, #4a9eff 55%, #ffd166); color: #06101c; }
+    .store-icon.rustore { background: linear-gradient(135deg, #1f6feb, #4a9eff); color: #fff; }
+    .store-icon.pda { background: linear-gradient(135deg, #2f6fb8, #00b3a4); color: #fff; font-size: 0.8rem; }
+    .store-text { min-width: 0; }
+    .store-text b { display: block; font-size: 0.9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .store-text small { color: var(--text-dim); font-size: 0.74rem; }
+    .store-arrow { margin-left: auto; color: var(--text-dim); font-size: 0.95rem; }
+
+    /* ---------- Screenshots ---------- */
+    .shots-viewport {
+        --shot-w: 230px;
+        --shot-gap: 22px;
+        position: relative;
+        margin: 2px -4px 0;
+        padding: 28px 0 36px;
+        perspective: 1500px;
+        overflow: hidden;
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+        mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+    }
+    .shots-track {
+        display: flex;
+        gap: var(--shot-gap);
+        width: max-content;
+        transform-style: preserve-3d;
+        animation: shots-marquee 60s linear infinite;
+        will-change: transform;
+    }
+    .shots-viewport:hover .shots-track { animation-play-state: paused; }
+    .shot {
+        width: var(--shot-w);
+        aspect-ratio: 720 / 1280;
+        flex-shrink: 0;
+        border-radius: 16px;
+        overflow: hidden;
+        background: #0d1117;
+        border: 1px solid rgba(255,255,255,0.12);
+        box-shadow: 0 26px 60px rgba(0,0,0,0.55);
+        transform: rotateY(-12deg) rotateX(4deg);
+        transition: transform .35s ease, box-shadow .35s ease;
+        animation: shot-float 7s ease-in-out infinite;
+    }
+    .shot:nth-child(2n) { transform: rotateY(11deg) rotateX(-3deg); animation-delay: -2.2s; }
+    .shot:nth-child(3n) { animation-delay: -4.1s; }
+    .shot:hover {
+        transform: rotateY(0) rotateX(0) translateY(-10px) scale(1.05);
+        box-shadow: 0 40px 80px rgba(74,158,255,0.3);
+        z-index: 3;
+    }
+    .shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    @keyframes shots-marquee {
+        from { transform: translateX(0); }
+        to { transform: translateX(calc(-50% - var(--shot-gap) / 2)); }
+    }
+    @keyframes shot-float {
+        0%, 100% { translate: 0 0; }
+        50% { translate: 0 -7px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .shots-track, .shot { animation: none; }
+    }
+
+    /* ---------- Sections ---------- */
+    .section-title {
+        display: flex; align-items: center; gap: 12px;
+        margin: 46px 0 18px;
+        font-size: 0.82rem; font-weight: 700;
+        letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-dim);
+    }
+    .section-title::after { content: ''; height: 1px; flex: 1; background: var(--line); }
+
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .feature {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 18px;
+        transition: all .2s ease;
+    }
+    .feature:hover { background: var(--surface-hover); border-color: rgba(74,158,255,0.3); transform: translateY(-2px); }
+    .feature .ico { font-size: 1.4rem; margin-bottom: 8px; display: block; }
+    .feature h3 { font-size: 0.98rem; font-weight: 700; margin-bottom: 4px; }
+    .feature p { color: var(--text-dim); font-size: 0.84rem; }
+
+    .plugin-card {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 18px;
+        align-items: center;
+        margin-top: 8px;
+        padding: 22px;
+        border-radius: var(--radius);
+        border: 1px solid rgba(0,229,192,0.28);
+        background: linear-gradient(160deg, rgba(0,229,192,0.10), rgba(20,26,42,0.9));
+    }
+    .plugin-icon {
+        width: 54px; height: 54px; border-radius: 16px;
+        display: flex; align-items: center; justify-content: center;
+        background: rgba(0,229,192,0.16);
+        border: 1px solid rgba(0,229,192,0.3);
+        font-size: 1.4rem;
+    }
+    .plugin-card h3 { font-size: 1.05rem; }
+    .plugin-card p { color: var(--text-dim); font-size: 0.88rem; margin-top: 4px; }
+    .plugin-card a { color: var(--accent2); text-decoration: none; font-weight: 600; }
+    .plugin-card a:hover { text-decoration: underline; }
+
+    .legal-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .legal-links a {
+        font-size: 0.82rem; color: var(--text-dim); text-decoration: none;
+        border: 1px solid var(--line); border-radius: 999px; padding: 7px 13px;
+        transition: all .2s ease;
+    }
+    .legal-links a:hover { color: var(--text); border-color: rgba(74,158,255,0.4); }
+
+    footer { margin-top: 46px; text-align: center; color: var(--text-dim); font-size: 0.86rem; }
+    footer .divider { width: 48px; height: 3px; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 2px; margin: 0 auto 18px; }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 760px) {
+        .hero { grid-template-columns: 1fr; gap: 26px; padding-top: 34px; }
+        .phone-wrap { order: -1; }
+        .phone { transform: none; }
+        .stores { grid-template-columns: 1fr; }
+        .features { grid-template-columns: 1fr 1fr; }
+        .shots-viewport { --shot-w: 160px; --shot-gap: 14px; }
+    }
+    @media (max-width: 480px) {
+        .features { grid-template-columns: 1fr; }
+        .plugin-card { grid-template-columns: 1fr; }
+        .app-icon { width: 74px; height: 74px; border-radius: 21px; }
+        .app-icon svg { width: 38px; height: 38px; }
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <a class="back" href="android-projects.html">← Все Android-проекты</a>
+
+    <section class="hero">
+        <div>
+            <div class="app-icon">
+                <img src="assets/launcher/icon.png" alt="Иконка CLG Button Phone Launcher" width="92" height="92">
+            </div>
+            <h1>CLG Button Phone Launcher</h1>
+            <div class="tagline">Ваш Android-телефон с кнопками — снова удобный</div>
+            <p class="lead">Лаунчер для кнопочных телефонов и устройств с аппаратной клавиатурой: экранный курсор, жесты, переназначение клавиш, игровой центр, медиаплеер, скринрекордер, центр уведомлений и быстрые настройки. Встроенные Телефон и SMS/MMS работают через отдельный плагин.</p>
+            <div class="badges">
+                <span>Android 7.0+</span>
+                <span>Бесплатно</span>
+                <span>Без рекламы</span>
+                <span>Русский интерфейс</span>
+            </div>
+        </div>
+
+        <div class="phone-wrap" aria-hidden="true">
+            <div class="phone">
+                <div class="phone-screen">
+                    <div class="phone-status"><span>3G ▲ ▮</span><span>100% ⚡</span></div>
+                    <div class="phone-clock">18:53</div>
+                    <div class="phone-date">Воскресенье, 20 декабря</div>
+                    <div class="phone-counts"><span><b>☎</b> 0</span><span><b>✉</b> 1</span></div>
+                    <div class="phone-widget">Сейчас играет<b>No active media</b></div>
+                    <div class="phone-keys">
+                        <i><b>1</b>.</i><i><b>2</b>ABC</i><i><b>3</b>DEF</i>
+                        <i><b>4</b>GHI</i><i><b>5</b>JKL</i><i><b>6</b>MNO</i>
+                        <i><b>7</b>PQRS</i><i><b>8</b>TUV</i><i><b>9</b>WXYZ</i>
+                        <i><b>*</b>+</i><i><b>0</b>␣</i><i><b>#</b>⇧</i>
+                    </div>
+                    <div class="phone-soft"><span>Меню</span><span>OK</span><span>Назад</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-title">Скачать</div>
+    <div class="stores">
+        <a class="store" href="https://play.google.com/store/apps/details?id=com.clg.buttonphonelauncher" target="_blank" rel="noopener">
+            <span class="store-icon play">▶</span>
+            <span class="store-text"><b>Google Play</b><small>Страница приложения</small></span>
+            <span class="store-arrow">→</span>
+        </a>
+        <a class="store" href="https://www.rustore.ru/catalog/app/com.clg.buttonphonelauncher" target="_blank" rel="noopener">
+            <span class="store-icon rustore">R</span>
+            <span class="store-text"><b>RuStore</b><small>Страница приложения</small></span>
+            <span class="store-arrow">→</span>
+        </a>
+        <a class="store" href="https://4pda.to/forum/index.php?showtopic=1126410" target="_blank" rel="noopener">
+            <span class="store-icon pda">4P</span>
+            <span class="store-text"><b>4PDA</b><small>Тема на форуме</small></span>
+            <span class="store-arrow">→</span>
+        </a>
+    </div>
+
+    <div class="section-title">Скриншоты</div>
+    <div class="shots-viewport" aria-label="Скриншоты CLG Button Phone Launcher">
+        <div class="shots-track">
+            <figure class="shot"><img src="assets/launcher/shot1.png" alt="Скриншот 1: рабочий стол" loading="lazy"></figure>
+            <figure class="shot"><img src="assets/launcher/shot2.png" alt="Скриншот 2" loading="lazy"></figure>
+            <figure class="shot"><img src="assets/launcher/shot3.png" alt="Скриншот 3" loading="lazy"></figure>
+            <figure class="shot"><img src="assets/launcher/shot4.png" alt="Скриншот 4" loading="lazy"></figure>
+            <figure class="shot"><img src="assets/launcher/shot5.png" alt="Скриншот 5" loading="lazy"></figure>
+            <figure class="shot"><img src="assets/launcher/shot6.png" alt="Скриншот 6" loading="lazy"></figure>
+            <figure class="shot"><img src="assets/launcher/shot7.png" alt="Скриншот 7" loading="lazy"></figure>
+            <figure class="shot"><img src="assets/launcher/shot8.png" alt="Скриншот 8" loading="lazy"></figure>
+            <figure class="shot" aria-hidden="true"><img src="assets/launcher/shot1.png" alt="" loading="lazy"></figure>
+            <figure class="shot" aria-hidden="true"><img src="assets/launcher/shot2.png" alt="" loading="lazy"></figure>
+            <figure class="shot" aria-hidden="true"><img src="assets/launcher/shot3.png" alt="" loading="lazy"></figure>
+            <figure class="shot" aria-hidden="true"><img src="assets/launcher/shot4.png" alt="" loading="lazy"></figure>
+            <figure class="shot" aria-hidden="true"><img src="assets/launcher/shot5.png" alt="" loading="lazy"></figure>
+            <figure class="shot" aria-hidden="true"><img src="assets/launcher/shot6.png" alt="" loading="lazy"></figure>
+            <figure class="shot" aria-hidden="true"><img src="assets/launcher/shot7.png" alt="" loading="lazy"></figure>
+            <figure class="shot" aria-hidden="true"><img src="assets/launcher/shot8.png" alt="" loading="lazy"></figure>
+        </div>
+    </div>
+
+    <div class="section-title">Возможности</div>
+    <div class="features">
+        <article class="feature"><span class="ico">⌨️</span><h3>Управление с клавиатуры</h3><p>Любые действия на клавиши: запуск приложений, ассистент, ориентация, громкость и другое.</p></article>
+        <article class="feature"><span class="ico">🖱️</span><h3>Экранный курсор</h3><p>Курсор для приложений без поддержки кнопок: скорость, размер, таймаут и автопоявление.</p></article>
+        <article class="feature"><span class="ico">✋</span><h3>Жесты</h3><p>Собственные жесты на кнопках клавиатуры для сложных действий одним нажатием.</p></article>
+        <article class="feature"><span class="ico">🎮</span><h3>Игровой центр</h3><p>Статистика по играм, карточки с рейтингом и описанием, игровой режим.</p></article>
+        <article class="feature"><span class="ico">🎵</span><h3>Медиа и звук</h3><p>Панель громкости и круглый медиаконтроллер, управляемые с навигационных клавиш.</p></article>
+        <article class="feature"><span class="ico">📹</span><h3>Скринрекордер</h3><p>Запись экрана со звуком, запуск, пауза и остановка прямо с клавиатуры.</p></article>
+        <article class="feature"><span class="ico">🔔</span><h3>Центр уведомлений</h3><p>Уведомления, ответ на сообщения и быстрые настройки в одном месте.</p></article>
+        <article class="feature"><span class="ico">🎨</span><h3>Кастомизация</h3><p>Три рабочих стола, настраиваемые софт-клавиши, папки, иконки и T9-поиск.</p></article>
+        <article class="feature"><span class="ico">🔒</span><h3>Без рекламы</h3><p>Без аналитики и собственных серверов. Настройки остаются на устройстве.</p></article>
+    </div>
+
+    <div class="section-title">Телефон и SMS</div>
+    <div class="plugin-card">
+        <div class="plugin-icon">💬</div>
+        <div>
+            <h3>SMS &amp; Calls Plugin for BTL</h3>
+            <p>Встроенные Телефон, SMS/MMS и счётчики пропущенных вызовов/сообщений работают через отдельный плагин. Лаунчер сам не запрашивает разрешения на SMS и журнал вызовов. Плагин можно установить со страницы <a href="clgbtlplugins.html">CLG Button Phone Plugins</a>, затем включить его в лаунчере: правый рабочий стол → «Плагины» → «Применить».</p>
+        </div>
+    </div>
+
+    <div class="legal-links">
+        <a href="launcher-privacy.html">Политика конфиденциальности</a>
+        <a href="launcher-terms.html">Пользовательское соглашение</a>
+        <a href="clgbtlplugins.html">Плагины для лаунчера</a>
+    </div>
+
+    <footer>
+        <div class="divider"></div>
+        <p>© 2017–<span id="year"></span> CraftingLiveGames · <a href="index.html">craftinglivegames.xyz</a></p>
+    </footer>
+</div>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

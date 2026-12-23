@@ -192,6 +192,21 @@
             color: var(--accent2);
         }
 
+        .projects-cta {
+            background: linear-gradient(135deg, rgba(0, 229, 192, 0.14), rgba(74, 158, 255, 0.10));
+            border-color: rgba(0, 229, 192, 0.32);
+            box-shadow: 0 10px 30px rgba(0, 229, 192, 0.10);
+        }
+
+        .projects-cta:hover {
+            border-color: rgba(74, 158, 255, 0.55);
+            box-shadow: 0 14px 34px rgba(74, 158, 255, 0.16);
+        }
+
+        .projects-cta:hover .cta-arrow {
+            color: var(--accent);
+        }
+
         .btn {
             display: flex;
             align-items: center;
@@ -528,6 +543,15 @@
                 </div>
             </div>
         </section>
+
+        <a class="archive-cta projects-cta" href="android-projects.html">
+            <span class="cta-icon">📱</span>
+            <span class="cta-body">
+                <span class="cta-title">Актуальные проекты под Android</span>
+                <span class="cta-sub">Действующие приложения и игры, доступные прямо сейчас</span>
+            </span>
+            <span class="cta-arrow">→</span>
+        </a>
 
         <a class="archive-cta" href="archive.html">
             <span class="cta-icon">🗄️</span>
