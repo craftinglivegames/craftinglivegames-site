@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Документация CLG AI CAD — плагины, каталоги и навыки</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #07111f;
+    --panel: #0d1b2f;
+    --panel-2: #12233c;
+    --surface: #162b47;
+    --border: #25405f;
+    --text: #e7f0fc;
+    --muted: #93a7c2;
+    --accent: #4e9cff;
+    --accent-soft: rgba(78, 156, 255, .14);
+    --ok: #38d39f;
+    --warn: #f2b350;
+    --code: #081626;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: radial-gradient(1200px 500px at 20% -10%, #12335a 0%, var(--bg) 60%);
+    color: var(--text); font: 15px/1.65 'Manrope', 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+  }
+  a { color: #7ab6ff; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 32px 20px 80px; display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 28px; }
+  header.top { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-bottom: 18px; border-bottom: 1px solid var(--border); }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; letter-spacing: .2px; }
+  .brand-mark { width: 34px; height: 34px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; background: linear-gradient(145deg, #2f80ed, #56b4ff); color: #fff; font-weight: 900; }
+  .badge { padding: 3px 9px; border: 1px solid var(--border); border-radius: 999px; color: var(--muted); font-size: 11px; font-weight: 600; }
+  nav.toc { position: sticky; top: 20px; align-self: start; background: color-mix(in srgb, var(--panel) 88%, transparent); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
+  nav.toc strong { display: block; margin-bottom: 8px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  nav.toc ol { margin: 0; padding-left: 18px; display: grid; gap: 5px; font-size: 13px; }
+  nav.toc li a { color: var(--text); }
+  nav.toc li a:hover { color: #7ab6ff; }
+  main { min-width: 0; display: grid; gap: 18px; }
+  section.card { background: color-mix(in srgb, var(--panel) 92%, transparent); border: 1px solid var(--border); border-radius: 16px; padding: 22px 24px; box-shadow: 0 18px 50px rgba(0,0,0,.22); }
+  h1 { margin: 0 0 8px; font-size: 30px; line-height: 1.2; }
+  h2 { margin: 0 0 12px; font-size: 21px; line-height: 1.25; display: flex; align-items: center; gap: 9px; }
+  h3 { margin: 22px 0 8px; font-size: 16px; color: #bcd5f5; }
+  h2 .num { display: inline-flex; align-items: center; justify-content: center; min-width: 28px; height: 28px; border-radius: 8px; background: var(--accent-soft); color: #8cc0ff; font-size: 14px; }
+  p { margin: 8px 0; color: #d3e1f2; }
+  .lead { color: var(--muted); font-size: 16px; max-width: 820px; }
+  ul, ol { padding-left: 22px; color: #d3e1f2; }
+  li + li { margin-top: 4px; }
+  code { font-family: 'JetBrains Mono', ui-monospace, Consolas, monospace; font-size: .88em; background: var(--code); border: 1px solid var(--border); border-radius: 5px; padding: 1px 5px; color: #cfe3ff; }
+  pre { margin: 10px 0; padding: 13px 15px; overflow: auto; background: var(--code); border: 1px solid var(--border); border-radius: 11px; line-height: 1.5; font-size: 12.5px; }
+  pre code { border: 0; padding: 0; background: transparent; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 13px; }
+  th, td { border: 1px solid var(--border); padding: 7px 9px; vertical-align: top; text-align: left; }
+  th { background: var(--panel-2); color: #cfe3ff; font-weight: 700; }
+  .note { margin: 12px 0; padding: 10px 12px; border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 8px; background: var(--accent-soft); color: #d8e8ff; font-size: 13px; }
+  .warn { border-left-color: var(--warn); background: rgba(242,179,80,.1); color: #f3e2c2; }
+  .ok { border-left-color: var(--ok); background: rgba(56,211,159,.1); color: #d3f6e9; }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); font-size: 11px; font-weight: 600; }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+  .mini { padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--panel-2); }
+  .mini strong { display: block; margin-bottom: 4px; color: #cfe3ff; }
+  footer { grid-column: 1 / -1; color: var(--muted); font-size: 12px; text-align: center; padding-top: 14px; border-top: 1px solid var(--border); }
+  @media (max-width: 860px) {
+    .wrap { grid-template-columns: 1fr; padding: 20px 14px 60px; }
+    nav.toc { position: static; }
+    section.card { padding: 17px 15px; }
+    h1 { font-size: 25px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><span class="brand-mark">CLG</span> CLG AI CAD <span class="badge">Документация</span></div>
+    <div class="badge">Плагины · Свои каталоги · Навыки ИИ</div>
+  </header>
+
+  <nav class="toc" aria-label="Содержание">
+    <strong>Содержание</strong>
+    <ol>
+      <li><a href="#plugins">Как сделать плагин</a></li>
+      <li><a href="#plugin-v2">Возможности плагинов v2</a></li>
+      <li><a href="#catalog-own">Свой каталог плагинов</a></li>
+      <li><a href="#skills">Навыки (Skills) для ИИ</a></li>
+      <li><a href="#skills-catalog">Каталог навыков</a></li>
+      <li><a href="#publish">Публикация и заявки</a></li>
+      <li><a href="#security">Безопасность</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <section class="card">
+      <h1>Документация для авторов плагинов, каталогов и навыков</h1>
+      <p class="lead">Здесь описано, как устроены плагины CLG AI CAD, как собрать свой совместимый каталог на GitHub Pages или любом HTTPS-хостинге и как делиться навыками (Skills) для ИИ.</p>
+    </section>
+
+    <section class="card" id="plugins">
+      <h2><span class="num">1</span> Как сделать плагин</h2>
+      <p>Плагин — это папка с файлами. В корне обязательны <code>manifest.json</code> и один из файлов-точек входа: <code>generator.py</code> (генератор операций CLGIR) или <code>plugin.py</code> для плагинов v2. По желанию рядом можно положить <code>schema.json</code> (форма параметров), <code>settings.json</code> (общие настройки), <code>data/</code> (справочники) и <code>contributions.json</code>.</p>
+      <pre><code>my_plugin/
+├─ manifest.json
+├─ schema.json          # форма параметров (для generator.py)
+├─ generator.py         # def generate(params) -&gt; {"ops": [...], "spec_rows": [...]}
+├─ settings.json        # необязательные общие параметры плагина
+├─ data/standards.json  # необязательные данные
+└─ icon.svg             # необязательная иконка (icon: "icon.svg")</code></pre>
+
+      <h3>manifest.json</h3>
+      <table>
+        <thead><tr><th>Поле</th><th>Что это</th></tr></thead>
+        <tbody>
+          <tr><td><code>id</code></td><td>Уникальный id: латиница, цифры, <code>_</code> и <code>-</code>, до 64 символов. Должен совпадать с именем папки плагина и <code>id</code> в каталоге.</td></tr>
+          <tr><td><code>name</code></td><td>Человеческое название плагина.</td></tr>
+          <tr><td><code>version</code></td><td>Версия, например <code>1.0.0</code>.</td></tr>
+          <tr><td><code>api_version</code></td><td>Версия API плагинов. Сейчас поддерживается <code>"0.1"</code>.</td></tr>
+          <tr><td><code>type</code></td><td>Тип: <code>generator</code>, <code>library</code>, <code>toolkit</code> и т. п.</td></tr>
+          <tr><td><code>category</code></td><td>Категория: <code>library</code>, <code>geometry</code>, <code>drawing</code>, <code>analysis</code>, <code>import-export</code>, <code>ai</code>, <code>text</code>, <code>other</code> или своя строка.</td></tr>
+          <tr><td><code>icon</code></td><td>Имя встроенной иконки (<code>target</code>, <code>settings</code>, <code>axes</code>…), эмодзи/буква или файл-картинка в каталоге плагина.</td></tr>
+          <tr><td><code>description</code></td><td>Короткое описание для списка и карточки каталога.</td></tr>
+          <tr><td><code>permissions</code></td><td>Список запрашиваемых прав: <code>fs:read</code>, <code>fs:write</code>, <code>net</code>, <code>process</code>, <code>ui</code>. Неизвестные права отклоняются; <code>[]</code> — безопасный минимум.</td></tr>
+          <tr><td><code>provides</code></td><td>Что даёт плагин, например <code>["part", "spec_rows"]</code>.</td></tr>
+          <tr><td><code>entry</code></td><td>Необязательный файл обработчика для плагинов v2 (например <code>plugin.py</code>).</td></tr>
+        </tbody>
+      </table>
+      <pre><code>{
+  "id": "gear_cylindrical",
+  "name": "Зубчатое колесо цилиндрическое",
+  "version": "1.0.0",
+  "api_version": "0.1",
+  "type": "generator",
+  "category": "geometry",
+  "icon": "settings",
+  "description": "Эвольвентное колесо по m, z, β, x",
+  "permissions": [],
+  "provides": ["part", "spec_rows"]
+}</code></pre>
+
+      <h3>schema.json и generator.py</h3>
+      <p>Параметры формы описываются обычной JSON Schema; приложение само строит форму (типы <code>string</code>, <code>number</code>, <code>integer</code>, <code>boolean</code>, <code>enum</code>). Генератор получает параметры через stdin, возвращает в stdout JSON-объект <code>{"ops": [...], "spec_rows": [...]}</code>; операции проверяются реестром CLGIR.</p>
+      <pre><code>{
+  "type": "object",
+  "title": "Колесо зубчатое",
+  "properties": {
+    "m": {"type": "number", "title": "Модуль, мм", "default": 3},
+    "z": {"type": "integer", "title": "Число зубьев", "default": 20}
+  },
+  "required": ["m", "z"]
+}</code></pre>
+      <pre><code>def generate(params):
+    m = float(params["m"])
+    z = int(params["z"])
+    return {
+        "ops": [ /* операции CLGIR: sketch, extrude, ... */ ],
+        "spec_rows": [{
+            "designation": f"Колесо m={m} z={z}",
+            "name": f"da={m * (z + 2):.2f}",
+            "qty": 1,
+            "note": ""
+        }]
+    }</code></pre>
+      <div class="note">Генератор исполняется в отдельном процессе с таймаутом (по умолчанию 10 с), лимитом памяти и отключённой сетью. Плагин — это код Python: устанавливайте только доверенные плагины.</div>
+    </section>
+
+    <section class="card" id="plugin-v2">
+      <h2><span class="num">2</span> Возможности плагинов v2</h2>
+      <p>Если рядом с <code>manifest.json</code> положить <code>contributions.json</code>, плагин может объявить инструменты для ИИ, новые операции CLGIR, типы документов, справочники, команды и HTML/JS-панели. Обработчики — функции <code>handler(payload)</code> в <code>entry</code>-файле (<code>plugin.py</code> или <code>generator.py</code>). Панели запускаются в <code>iframe</code> с <code>sandbox="allow-scripts"</code> и общаются с хостом через <code>window.clgcad.runCommand(id, params)</code>.</p>
+      <pre><code>{
+  "commands": [{
+    "id": "calc_total",
+    "title": "Посчитать итог",
+    "handler": "cmd_total",
+    "parameters": {
+      "type": "object",
+      "properties": {"multiplier": {"type": "number", "default": 2}}
+    },
+    "doc_types": ["*"]
+  }],
+  "panels": [{
+    "id": "main",
+    "title": "Калькулятор плагина",
+    "html": "ui/panel.html",
+    "scripts": ["ui/panel.js"],
+    "location": "dock",
+    "doc_types": ["*"]
+  }]
+}</code></pre>
+      <p>После установки плагина сервер сбрасывает кэш вкладов и регистрирует операции/типы документов заново — перезапуск САПР не нужен.</p>
+    </section>
+
+    <section class="card" id="catalog-own">
+      <h2><span class="num">3</span> Свой каталог плагинов</h2>
+      <p>Каталог — это набор статических файлов на HTTPS-хостинге (например, GitHub Pages): <code>catalog.json</code> и ZIP-архивы плагинов. Отдельный сервер не нужен: CLG AI CAD сам скачивает <code>catalog.json</code> и архивы.</p>
+      <pre><code>cad-plugins/
+├─ catalog.json
+└─ archives/
+   ├─ gear_cylindrical-1.0.0.zip
+   └─ shaft_stepped-1.0.0.zip</code></pre>
+
+      <h3>Формат catalog.json</h3>
+      <table>
+        <thead><tr><th>Поле</th><th>Обязательность и смысл</th></tr></thead>
+        <tbody>
+          <tr><td><code>schema</code></td><td><code>1</code></td></tr>
+          <tr><td><code>updated</code></td><td>Дата обновления (строка).</td></tr>
+          <tr><td><code>submit_url</code></td><td>Ссылка на GitHub Issue-форму (только <code>https://github.com</code>/<code>docs.github.com</code>) или пусто.</td></tr>
+          <tr><td><code>plugins</code></td><td>Массив плагинов. Битые/небезопасные записи пропускаются.</td></tr>
+          <tr><td><code>id</code>, <code>name</code>, <code>version</code>, <code>api_version</code>, <code>type</code></td><td>Обязательные строки; <code>id</code> должен пройти проверку id и совпасть с <code>manifest.id</code>.</td></tr>
+          <tr><td><code>archive</code></td><td>Обязательный относительный путь к ZIP внутри папки каталога (например <code>archives/gear_cylindrical-1.0.0.zip</code>). Ссылки на другие домены и <code>..</code> запрещены.</td></tr>
+          <tr><td><code>sha256</code></td><td>Обязательный SHA-256 архива (64 hex-символа). Несовпадение — плагин не устанавливается.</td></tr>
+          <tr><td><code>category</code>, <code>icon</code>, <code>description</code>, <code>author</code>, <code>permissions</code>, <code>provides</code>, <code>size</code>, <code>updated</code></td><td>Необязательные метаданные для карточки каталога.</td></tr>
+        </tbody>
+      </table>
+      <pre><code>{
+  "schema": 1,
+  "updated": "2026-12-24",
+  "submit_url": "https://github.com/craftinglivegames/craftinglivegames-site/issues/new?template=plugin-submission.yml",
+  "plugins": [{
+    "id": "gear_cylindrical",
+    "name": "Зубчатое колесо цилиндрическое",
+    "version": "1.0.0",
+    "api_version": "0.1",
+    "type": "generator",
+    "category": "geometry",
+    "icon": "settings",
+    "description": "Эвольвентное колесо",
+    "author": "CraftingLiveGames",
+    "permissions": [],
+    "provides": ["part", "spec_rows"],
+    "archive": "archives/gear_cylindrical-1.0.0.zip",
+    "sha256": "268c59746b9fd8a2d91b52240874430e21dd0e333b6bc40bd13cab8ee930aa42",
+    "size": 6334,
+    "updated": "2026-12-24"
+  }]
+}</code></pre>
+
+      <h3>Как собрать архив и посчитать SHA-256</h3>
+      <p>В корне ZIP должны лежать <code>manifest.json</code> и <code>generator.py</code> (или <code>plugin.py</code>/файл из <code>entry</code>). Не включайте <code>__pycache__</code>, <code>.git</code>, скрытые файлы и <code>*.pyc</code>.</p>
+      <pre><code># PowerShell: хеш архива
+Get-FileHash .\gear_cylindrical-1.0.0.zip -Algorithm SHA256
+
+# Python: собрать архив папки плагина
+python -c "import zipfile,pathlib; p=pathlib.Path('gear_cylindrical'); z=zipfile.ZipFile('gear_cylindrical-1.0.0.zip','w',zipfile.ZIP_DEFLATED); [z.write(f,f.relative_to('.')) for f in p.rglob('*') if f.is_file() and '__pycache__' not in f.parts]; z.close()"</code></pre>
+
+      <h3>Ограничения и требования</h3>
+      <ul>
+        <li>Каталог и архивы — только <code>https://</code> (исключение — <code>http://localhost</code> для локальной проверки); логин/пароль в URL запрещены, редиректы не выполняются.</li>
+        <li>Архив обязан лежать на том же origin внутри папки каталога; <code>catalog.json</code> — до 512 КБ, архив — до 12 МБ, плагин — до 16 МБ после распаковки.</li>
+        <li>ZIP проверяется на <code>..</code>, абсолютные пути, symlink и слишком большие файлы; <code>manifest.id</code> и версия сверяются с каталогом.</li>
+        <li>Свой каталог добавляется в САПР: окно «Каталог плагинов» → шестерёнка «Настройки каталогов» → вставить ссылку на <code>catalog.json</code> → «Добавить». Переключение и удаление своих каталогов — там же.</li>
+      </ul>
+      <div class="note warn">Публичный каталог на GitHub Pages доступен всем. Не кладите в него секреты, токены и приватные ключи. Витрина каталога открывается только внутри САПР; прямые ссылки на <code>catalog.json</code> и архивы технически публичны.</div>
+    </section>
+
+    <section class="card" id="skills">
+      <h2><span class="num">4</span> Навыки (Skills) для ИИ</h2>
+      <p>Навык — это текстовая инструкция для ИИ, а не исполняемый код. Навыки хранятся в проекте в <code>skills/&lt;id&gt;/SKILL.md</code>, ИИ умеет создавать и подключать их сам. Пользователь может экспортировать навык ZIP-архивом, импортировать чужой ZIP и подключать выбранные навыки к агенту.</p>
+      <pre><code>---
+name: Проверка чертежа по ГОСТ
+description: Когда нужно проверить оформление листа, рамку, штамп и размеры
+---
+
+# Инструкции
+1. Открой документ и проверь формат листа.
+2. Сверь рамку и основную надпись по ГОСТ 2.104.
+3. Перечисли замечания и предложи правки.</code></pre>
+      <p>В <code>SKILL.md</code> используются YAML-подобный frontmatter (<code>name</code>, <code>description</code>, при желании <code>id</code>) и Markdown-инструкции. Рядом можно положить текстовые ресурсы (чек-листы, таблицы, примеры) — они попадут в экспорт и каталог.</p>
+      <ul>
+        <li><code>id</code> навыка: латиница в нижнем регистре, цифры, <code>_</code>, <code>-</code>; 2–64 символа.</li>
+        <li>Экспорт из САПР: «Файл → Навыки (Skills)…» → выбрать навык → «Экспорт ZIP». Архив содержит папку <code>&lt;id&gt;/SKILL.md</code> и ресурсы.</li>
+        <li>Импорт: «Импорт ZIP». Пути <code>..</code>, symlink, нетекстовые и слишком большие файлы отклоняются; существующий навык с тем же <code>id</code> не перезаписывается.</li>
+        <li>Подключённые навыки попадают в системный промпт следующих ходов ИИ. Навыки — это доверенные инструкции: подключайте только те, которым доверяете.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="skills-catalog">
+      <h2><span class="num">5</span> Каталог навыков</h2>
+      <p>Устроен так же, как каталог плагинов, но лежит в отдельной папке, например <code>cad-skills/</code>. В окне «Навыки (Skills)» нажмите «Каталог навыков»; шестерёнка открывает настройки источников — можно добавить свой HTTPS-<code>catalog.json</code> и переключаться между каталогами.</p>
+      <pre><code>cad-skills/
+├─ catalog.json
+└─ archives/
+   └─ drawing_gost_check-1.0.0.zip</code></pre>
+      <pre><code>{
+  "schema": 1,
+  "updated": "2026-12-24",
+  "submit_url": "https://github.com/craftinglivegames/craftinglivegames-site/issues/new?template=skill-submission.yml",
+  "skills": [{
+    "id": "drawing_gost_check",
+    "name": "Проверка чертежа по ГОСТ",
+    "version": "1.0.0",
+    "description": "Пошаговая проверка оформления листа",
+    "author": "CraftingLiveGames",
+    "category": "Черчение и оформление",
+    "tags": ["ГОСТ", "чертёж"],
+    "archive": "archives/drawing_gost_check-1.0.0.zip",
+    "sha256": "937a808895dac067a4e25bfc59f6bdc5627e6f02f39bc8c212f8138d78b5403a",
+    "size": 1637,
+    "updated": "2026-12-24"
+  }]
+}</code></pre>
+      <ul>
+        <li>ZIP до 6 МБ, до 200 файлов, только UTF-8 текст; <code>SKILL.md</code> в корне архива или в одной папке <code>&lt;id&gt;/</code>.</li>
+        <li>Архив скачивается с того же origin и относительным путём внутри папки каталога; SHA-256 обязателен.</li>
+        <li>Установка из каталога сразу кладёт навык в <code>skills/&lt;id&gt;/</code> проекта и подключает его к ИИ.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="publish">
+      <h2><span class="num">6</span> Публикация и заявки</h2>
+      <div class="grid2">
+        <div class="mini"><strong>Плагин в официальный каталог</strong>Создайте Issue по шаблону «Плагин для каталога CLG AI CAD» в репозитории сайта и приложите ZIP. После проверки плагин появится в <code>cad-plugins/catalog.json</code>.</div>
+        <div class="mini"><strong>Навык в каталог</strong>Создайте Issue по шаблону «Навык для каталога CLG AI CAD» и приложите экспортированный ZIP. После проверки он появится в <code>cad-skills/catalog.json</code>.</div>
+        <div class="mini"><strong>Свой каталог</strong>Разместите <code>catalog.json</code> и архивы на своём HTTPS-сайте или GitHub Pages и поделитесь ссылкой на <code>catalog.json</code> — её можно вставить в настройках каталогов в САПР.</div>
+      </div>
+      <div class="note ok">Официальный каталог плагинов: <code>https://craftinglivegames.xyz/cad-plugins/catalog.json</code><br>Официальный каталог навыков: <code>https://craftinglivegames.xyz/cad-skills/catalog.json</code></div>
+    </section>
+
+    <section class="card" id="security">
+      <h2><span class="num">7</span> Безопасность</h2>
+      <ul>
+        <li>Плагины исполняют Python-код локально. Каталог проверяет целостность архива по SHA-256, но не заменяет антивирус и здравый смысл: устанавливайте только доверенные плагины.</li>
+        <li>Навыки — текст-инструкции; они влияют на поведение ИИ и могут содержать нежелательные указания. Проверяйте содержимое перед подключением.</li>
+        <li>В публичных репозиториях каталогов нельзя хранить секреты, токены, персональные данные и приватные ключи.</li>
+        <li>САПР принимает только HTTPS-источники (кроме localhost), блокирует редиректы, пути <code>..</code>, абсолютные пути, symlink и файлы сверх лимитов.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>CLG AI CAD · документация каталогов · <a href="https://craftinglivegames.xyz/">craftinglivegames.xyz</a></footer>
+</div>
+</body>
+</html>

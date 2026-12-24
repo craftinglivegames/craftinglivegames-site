@@ -1,0 +1,92 @@
+name: Навык для каталога CLG AI CAD
+description: Предложить навык (Skill) для ИИ в каталог навыков CLG AI CAD
+title: "[Навык] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Спасибо, что хотите поделиться навыком для ИИ CLG AI CAD!
+        Навык — это текстовые инструкции `SKILL.md` (и, при необходимости,
+        текстовые ресурсы), а не исполняемый код.
+        Заполните карточку и приложите ZIP-архив навыка.
+
+  - type: input
+    id: skill_id
+    attributes:
+      label: ID навыка
+      description: Латиница в нижнем регистре, цифры, дефис или подчёркивание; совпадает с папкой навыка.
+      placeholder: drawing_gost_check
+    validations:
+      required: true
+
+  - type: input
+    id: name
+    attributes:
+      label: Название
+      placeholder: Проверка чертежа по ГОСТ
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Версия
+      placeholder: 1.0.0
+    validations:
+      required: true
+
+  - type: input
+    id: category
+    attributes:
+      label: Категория
+      placeholder: Черчение и оформление
+    validations:
+      required: false
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Описание
+      description: Когда ИИ должен использовать навык и что он даёт.
+      placeholder: Пошаговая проверка оформления листа, рамки, штампа и размеров
+    validations:
+      required: true
+
+  - type: input
+    id: author
+    attributes:
+      label: Автор
+      description: Имя или ник для указания в каталоге.
+    validations:
+      required: true
+
+  - type: input
+    id: tags
+    attributes:
+      label: Теги
+      description: Через запятую, необязательно.
+      placeholder: ГОСТ, чертёж, проверка
+    validations:
+      required: false
+
+  - type: textarea
+    id: archive
+    attributes:
+      label: Архив навыка
+      description: |
+        Прикрепите ZIP, экспортированный из САПР («Навыки → Экспорт ZIP»),
+        или архив с папкой <id>/SKILL.md и текстовыми ресурсами (UTF-8).
+        В архиве не должно быть секретов и персональных данных.
+      placeholder: "Перетащите сюда my_skill-1.0.0.zip или вставьте ссылку"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Подтверждение
+      options:
+        - label: Навык мой или я имею право его распространять, и я согласен на публикацию в открытом каталоге.
+          required: true
+        - label: В архиве нет секретов, токенов, персональных данных и вредоносных инструкций.
+          required: true
