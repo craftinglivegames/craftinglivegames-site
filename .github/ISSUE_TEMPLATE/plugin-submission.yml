@@ -1,0 +1,101 @@
+name: Плагин для каталога CLG AI CAD
+description: Предложить бесплатный плагин для каталога плагинов CLG AI CAD
+title: "[Плагин] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Спасибо, что хотите поделиться плагином для CLG AI CAD!
+        Заполните карточку и приложите ZIP-архив плагина.
+        Плагин будет добавлен в каталог после проверки.
+
+  - type: input
+    id: plugin_id
+    attributes:
+      label: ID плагина
+      description: Латиница, цифры, дефис или подчёркивание; должен совпадать с manifest.id и именем папки.
+      placeholder: my_plugin
+    validations:
+      required: true
+
+  - type: input
+    id: name
+    attributes:
+      label: Название
+      placeholder: Мой плагин
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Версия
+      description: По возможности в формате semver (например, 1.0.0).
+      placeholder: 1.0.0
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Категория
+      options:
+        - Библиотеки и стандарты (library)
+        - Геометрия и тела (geometry)
+        - Черчение и оформление (drawing)
+        - Инженерные расчёты (analysis)
+        - Импорт и экспорт (import-export)
+        - ИИ-инструменты (ai)
+        - Тексты и отчёты (text)
+        - Прочее (other)
+        - Своя категория
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Описание
+      description: Что делает плагин, какие параметры и что должно быть открыто для применения.
+      placeholder: Краткое понятное описание
+    validations:
+      required: true
+
+  - type: input
+    id: author
+    attributes:
+      label: Автор
+      description: Имя или ник, который указать в каталоге.
+    validations:
+      required: true
+
+  - type: textarea
+    id: permissions
+    attributes:
+      label: Права и особенности
+      description: Перечислите запрашиваемые permissions из manifest.json (если есть) и внешние файлы/данные.
+      placeholder: "permissions: [] — специальные права не требуются"
+    validations:
+      required: false
+
+  - type: textarea
+    id: archive
+    attributes:
+      label: Архив плагина
+      description: |
+        Прикрепите ZIP-архив к этому описанию (перетащите файл в поле) или дайте
+        ссылку на него. В корне архива обязательны manifest.json и generator.py
+        (или plugin.py). Не добавляйте __pycache__, .git и служебные файлы.
+      placeholder: "Перетащите сюда my_plugin-1.0.0.zip или вставьте ссылку"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Подтверждение
+      options:
+        - label: Плагин мой или я имею право его распространять, и я согласен на публикацию в открытом каталоге.
+          required: true
+        - label: В архиве нет секретов, токенов, персональных данных и вредоносного кода.
+          required: true

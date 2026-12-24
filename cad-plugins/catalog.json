@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "updated": "2026-12-24",
+  "submit_url": "https://github.com/craftinglivegames/craftinglivegames-site/issues/new?template=plugin-submission.yml",
+  "plugins": [
+    {
+      "id": "bearing_6xxx",
+      "name": "Подшипник шариковый радиальный ГОСТ 8338-75 (серии 6200/6300)",
+      "version": "0.1.0",
+      "api_version": "0.1",
+      "type": "library",
+      "category": "library",
+      "icon": "target",
+      "description": "Генератор подшипников серий 6200/6300 с размерами по ГОСТ 8338-75",
+      "author": "CraftingLiveGames",
+      "permissions": [],
+      "provides": [
+        "part",
+        "spec_rows"
+      ],
+      "archive": "archives/bearing_6xxx-0.1.0.zip",
+      "sha256": "0832b8d6dbfa8057f62d98e8a33f1d141070fb8baf0666c9d3d7b8871dc75bba",
+      "size": 3768,
+      "updated": "2026-12-24"
+    },
+    {
+      "id": "gear_cylindrical",
+      "name": "Зубчатое колесо цилиндрическое",
+      "version": "1.0.0",
+      "api_version": "0.1",
+      "type": "generator",
+      "category": "geometry",
+      "icon": "settings",
+      "description": "Эвольвентное колесо по m, z, β, x: профиль зуба, отверстие, шпоночный паз (ГОСТ 13755-2015, 23360-78)",
+      "author": "CraftingLiveGames",
+      "permissions": [],
+      "provides": [
+        "part",
+        "spec_rows"
+      ],
+      "archive": "archives/gear_cylindrical-1.0.0.zip",
+      "sha256": "268c59746b9fd8a2d91b52240874430e21dd0e333b6bc40bd13cab8ee930aa42",
+      "size": 6334,
+      "updated": "2026-12-24"
+    },
+    {
+      "id": "shaft_stepped",
+      "name": "Вал ступенчатый",
+      "version": "1.0.0",
+      "api_version": "0.1",
+      "type": "generator",
+      "category": "geometry",
+      "icon": "axes",
+      "description": "Ступенчатый вал: ступени d×l, фаски, галтели, канавки ГОСТ 8820-69, центровые отверстия ГОСТ 14034-74, шпоночный паз ГОСТ 23360-78",
+      "author": "CraftingLiveGames",
+      "permissions": [],
+      "provides": [
+        "part",
+        "spec_rows"
+      ],
+      "archive": "archives/shaft_stepped-1.0.0.zip",
+      "sha256": "5d38dde6d818f2d234d21e70c1f96f6ac4f501dd9556a376a8189b6cbac0dd51",
+      "size": 7869,
+      "updated": "2026-12-24"
+    }
+  ]
+}
